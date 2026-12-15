@@ -164,6 +164,10 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                     <span data-i18n="navNotes">Nota Ceramah & Bacaan (5)</span>
                 </button>
+                <button onclick="switchTab('news')" id="nav-news" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-200 hover:bg-white/10">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                    <span data-i18n="navNews">Pautan Berita & Media</span>
+                </button>
             </nav>
         </div>
     </header>
@@ -537,34 +541,51 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- TAB 6: NOTA SYARAHAN & BAHAN BACAAN        -->
+        <!-- TAB 6: PAUTAN BERITA & MEDIA RASMI         -->
         <!-- ========================================== -->
-        <section id="tab-notes" class="tab-content hidden space-y-6">
-            <!-- Header Tab Nota -->
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-royal-lightGold/60 text-royal-navy border border-royal-gold/40 mb-1.5" data-i18n="notesRepoBadge">
-                            Repositori Ilmu & Refleksi Oxford
-                        </span>
-                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-royal-navy" data-i18n="notesHeaderTitle">Nota Ceramah, Bahan Pra-Bacaan & Refleksi Peserta</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="notesHeaderSub">Ringkasan eksekutif berstruktur daripada bahan syarahan, slaid bengkel dan refleksi rasmi program.</p>
+        <section id="tab-news" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-royal-lightGold/60 text-royal-navy border border-royal-gold/30 mb-2">
+                        <span>📰</span>
+                        <span data-i18n="newsBadge">Liputan Rasmi & Arkib Digital</span>
                     </div>
-                    <div class="relative w-full md:w-72">
-                        <input type="text" id="notesSearch" oninput="renderNotes()" placeholder="Cari konsep, kajian kes, tokoh..." class="w-full pl-9 pr-3 py-2.5 bg-royal-ivory border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-royal-gold">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </div>
-                </div>
-
-                <!-- Pil Penapis Dokumen Nota -->
-                <div id="notesFilterBar" class="flex overflow-x-auto gap-2 mt-5 pt-4 border-t border-slate-100 pb-1 no-scrollbar">
-                    <!-- Dijana oleh JS -->
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-royal-navy" data-i18n="newsHeaderTitle">Pautan Berita, Media Sosial & Arkib Dokumentasi</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="newsHeaderSub">Akses pantas ke hantaran berita rasmi Facebook serta folder simpanan bahan media dan dokumentasi program.</p>
                 </div>
             </div>
 
-            <!-- Paparan Kandungan Nota Terpilih -->
+            <div id="newsLinksGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kad pautan berita dijana oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 7: NOTA CERAMAH & BAHAN BACAAN (5 PDF) -->
+        <!-- ========================================== -->
+        <section id="tab-notes" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-royal-lightGold/60 text-royal-navy border border-royal-gold/30 mb-2">
+                            <span>📚</span>
+                            <span data-i18n="notesBadge">Repositori Ilmu & Bahan Pra-Bacaan</span>
+                        </div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-royal-navy" data-i18n="notesHeaderTitle">Nota Ceramah, Rangka Kerja & Bahan Bacaan Utama</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="notesHeaderSub">Ringkasan berstruktur bagi 5 dokumen syarahan dan refleksi program dalam dwi-bahasa (BM/EN).</p>
+                    </div>
+                    <div class="relative w-full md:w-72">
+                        <input type="text" id="notesSearch" oninput="renderNotes()" placeholder="Cari tajuk, konsep, penceramah..." class="w-full pl-9 pr-3 py-2.5 bg-royal-ivory border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-royal-gold">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                </div>
+                <div id="notesFilterBar" class="flex overflow-x-auto gap-2 pt-3 border-t border-slate-100 pb-1">
+                    <!-- Butang penapis dokumen dijana oleh JS -->
+                </div>
+            </div>
+
             <div id="notesContentContainer" class="space-y-6">
-                <!-- Dijana oleh JS -->
+                <!-- Kandungan nota dijana oleh JS -->
             </div>
         </section>
 
@@ -640,11 +661,17 @@
                 navLogistics: 'Tugasan & Logistik Peserta',
                 navContacts: 'Hubungan OCIS & Lokasi',
                 navNotes: 'Nota Ceramah & Bacaan (5)',
-                notesRepoBadge: 'Repositori Ilmu & Refleksi Oxford',
-                notesHeaderTitle: 'Nota Ceramah, Bahan Pra-Bacaan & Refleksi Peserta',
-                notesHeaderSub: 'Ringkasan eksekutif berstruktur daripada bahan syarahan, slaid bengkel dan refleksi rasmi program.',
-                searchNotesPlaceholder: 'Cari konsep, kajian kes, tokoh...',
-                viewLectureNoteBtn: '📖 Buka Nota Ceramah',
+                navNews: 'Pautan Berita & Media',
+                notesBadge: 'Repositori Ilmu & Bahan Pra-Bacaan',
+                notesHeaderTitle: 'Nota Ceramah, Rangka Kerja & Bahan Bacaan Utama',
+                notesHeaderSub: 'Ringkasan berstruktur bagi 5 dokumen syarahan dan refleksi program dalam dwi-bahasa (BM/EN).',
+                searchNotesPlaceholder: 'Cari tajuk, konsep, penceramah...',
+                openNoteBtn: '📖 Buka Nota Ceramah',
+                newsBadge: 'Liputan Rasmi & Arkib Digital',
+                newsHeaderTitle: 'Pautan Berita, Media Sosial & Arkib Dokumentasi',
+                newsHeaderSub: 'Akses pantas ke hantaran berita rasmi Facebook serta folder simpanan bahan media dan dokumentasi program.',
+                openLinkBtn: 'Buka Pautan ↗',
+                copyLinkBtn: 'Salin Pautan',
                 kpiDurationLabel: 'Tempoh Program',
                 kpiDurationVal: '16 Hari',
                 kpiDurationSub: '23 Nov – 8 Dis 2026 (Oxford & London)',
@@ -715,11 +742,17 @@
                 navLogistics: 'Tasks & Participant Logistics',
                 navContacts: 'OCIS Contacts & Venues',
                 navNotes: 'Lecture Notes & Readings (5)',
-                notesRepoBadge: 'Oxford Knowledge & Reflection Repository',
-                notesHeaderTitle: 'Lecture Notes, Pre-Reading Materials & Participant Reflections',
-                notesHeaderSub: 'Structured executive summaries from lecture handouts, workshop slides, and official programme reflections.',
-                searchNotesPlaceholder: 'Search concepts, case studies, figures...',
-                viewLectureNoteBtn: '📖 Open Lecture Notes',
+                navNews: 'News & Media Links',
+                notesBadge: 'Knowledge Repository & Pre-Readings',
+                notesHeaderTitle: 'Lecture Notes, Frameworks & Core Reading Materials',
+                notesHeaderSub: 'Structured bilingual (BM/EN) summaries of all 5 lecture handouts and programme reflections.',
+                searchNotesPlaceholder: 'Search topic, concept, speaker...',
+                openNoteBtn: '📖 Open Lecture Note',
+                newsBadge: 'Official Coverage & Digital Archive',
+                newsHeaderTitle: 'News Links, Social Media & Documentation Archive',
+                newsHeaderSub: 'Quick access to official Facebook news posts and the shared Google Drive media & programme documentation folder.',
+                openLinkBtn: 'Open Link ↗',
+                copyLinkBtn: 'Copy Link',
                 kpiDurationLabel: 'Programme Duration',
                 kpiDurationVal: '16 Days',
                 kpiDurationSub: '23 Nov – 8 Dec 2026 (Oxford & London)',
@@ -869,346 +902,42 @@
             { title: 'Stratford-Upon-Avon', descMs: 'Lawatan warisan teater & persembahan Royal Shakespeare Company Theatre (Sabtu, 5 Dis).', descEn: 'Theatrical heritage visit & performance at the Royal Shakespeare Company Theatre (Saturday, 5 Dec).' }
         ];
 
-        // =========================================================================
-        // 1. PANGKALAN DATA LENGKAP JADUAL HARIAN (23 NOV – 8 DIS 2026)
-        // =========================================================================
-        const scheduleData = [
-            // HARI 1: ISNIN 23 NOV
-            { id: 's1', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Introduction to the Leadership Programme', speaker: 'Professor Shahid Jameel', role: 'Sultan Qaboos Fellow, OCIS; Research Fellow, Green Templeton College; Programme Coordinator', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's2', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '10:00', title: 'What does it mean to lead? Leadership, Authority & Public Good', speaker: 'Tan Sri Abdul Wahid bin Omar', role: 'Formerly Minister of Economic Planning, Malaysia; Chairman of PNB; President and CEO of Maybank', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '', noteId: 'note-wahid' },
-            { id: 's3', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's4', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '14:00', title: 'The Idea of a Collegiate University (Peripatetic Lecture)', speaker: "Dato' Dr Afifi Al-Akiti", role: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow, Worcester College, Oxford', venue: 'Worcester College', venueGroup: 'External', track: 'Excursion', noteMs: 'Syarahan berjalan kaki (peripatetic lecture) bermula di Worcester College.', noteEn: 'Peripatetic lecture starting at Worcester College.' },
-            { id: 's5', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 2: SELASA 24 NOV
-            { id: 's6', date: '24 Nov', dateEn: '24 Nov', dayLabelMs: 'Selasa, 24 November 2026', dayLabelEn: 'Tuesday, 24th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Self-Awareness, Values & Emotional Intelligence (Workshop: Part 1)', speaker: 'Dr Simon Kay', role: 'Formerly Head of International Operations and Partnerships at Wellcome Trust UK; Kay Coaching and Consulting', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's7', date: '24 Nov', dateEn: '24 Nov', dayLabelMs: 'Selasa, 24 November 2026', dayLabelEn: 'Tuesday, 24th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's8', date: '24 Nov', dateEn: '24 Nov', dayLabelMs: 'Selasa, 24 November 2026', dayLabelEn: 'Tuesday, 24th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '14:00', title: 'Self-Awareness, Values & Emotional Intelligence (Workshop: Part 2)', speaker: 'Dr Simon Kay', role: 'Kay Coaching and Consulting', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: 'PENTING: Setiap peserta layak menempah sesi bimbingan peribadi (private coaching) bersama Dr Simon Kay selewat-lewatnya pada 21 Disember.', noteEn: 'IMPORTANT: Each participant is entitled to book an individual private coaching session with Dr Simon Kay. Please book by 21 December.' },
-            { id: 's9', date: '24 Nov', dateEn: '24 Nov', dayLabelMs: 'Selasa, 24 November 2026', dayLabelEn: 'Tuesday, 24th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 3: RABU 25 NOV
-            { id: 's10', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Governance, Ethics & Institutional Trust', speaker: 'Dr Basil Mustafa', role: 'Senior Associate Member, Oxford Centre for Islamic Studies', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '', noteId: 'note-basil' },
-            { id: 's11', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's12', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '16:30', title: 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World', speaker: 'Dr Steven Monroe', role: 'National University of Singapore (NUS)', venue: 'Jerusalem Room', venueGroup: 'Jerusalem Room', track: 'Plenary', noteMs: 'Syarahan Akademik Khas di Jerusalem Room.', noteEn: 'Special Academic Lecture at Jerusalem Room.', noteId: 'note-monroe' },
-            { id: 's13', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '19:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 4: KHAMIS 26 NOV
-            { id: 's14', date: '26 Nov', dateEn: '26 Nov', dayLabelMs: 'Khamis, 26 November 2026', dayLabelEn: 'Thursday, 26th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'People, Communication & Collaboration', speaker: 'Dr Basil Mustafa', role: 'Senior Associate Member, Oxford Centre for Islamic Studies', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's15', date: '26 Nov', dateEn: '26 Nov', dayLabelMs: 'Khamis, 26 November 2026', dayLabelEn: 'Thursday, 26th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '11:30', title: 'Leading with Values, Navigating a Fragmenting World', speaker: 'Ms Sarah Joseph OBE', role: 'Broadcaster, writer, and founder of EMEL', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's16', date: '26 Nov', dateEn: '26 Nov', dayLabelMs: 'Khamis, 26 November 2026', dayLabelEn: 'Thursday, 26th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's17', date: '26 Nov', dateEn: '26 Nov', dayLabelMs: 'Khamis, 26 November 2026', dayLabelEn: 'Thursday, 26th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '14:30', title: 'The Stewardship of Cultural Heritage in a Changing World', speaker: 'Dr Veronika Poier', role: 'Fellow in the History of Islamic Art, OCIS; Associate Curator, History of Science Museum, Oxford', venue: 'Ashmolean Museum', venueGroup: 'External', track: 'Excursion', noteMs: 'Lawatan akademik dan kuratorial di Ashmolean Museum, Oxford.', noteEn: 'Academic and curatorial visit at the Ashmolean Museum, Oxford.' },
-            { id: 's18', date: '26 Nov', dateEn: '26 Nov', dayLabelMs: 'Khamis, 26 November 2026', dayLabelEn: 'Thursday, 26th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 5: JUMAAT 27 NOV
-            { id: 's19', date: '27 Nov', dateEn: '27 Nov', dayLabelMs: 'Jumaat, 27 November 2026', dayLabelEn: 'Friday, 27th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Cyber Hygiene and Cybersecurity (Workshop)', speaker: 'Ms Samrah Khan & Mr Varun Pathak', role: 'Cyber Security Analyst, CFC & NED Panchariya Cyber Security | CTO, Techniki IT Solutions', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: 'WAJIB: Setiap peserta perlu membawa komputer riba (laptop) atau tablet untuk sesi bengkel ini.', noteEn: 'REQUIRED: Please note each participant will require a laptop or tablet for this workshop.' },
-            { id: 's20', date: '27 Nov', dateEn: '27 Nov', dayLabelMs: 'Jumaat, 27 November 2026', dayLabelEn: 'Friday, 27th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: "Lunch and Jumu'ah prayers", speaker: 'OCIS Hospitality & Imam', role: "Lunch & Friday Jumu'ah Prayers", venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's21', date: '27 Nov', dateEn: '27 Nov', dayLabelMs: 'Jumaat, 27 November 2026', dayLabelEn: 'Friday, 27th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '15:00', title: 'Leadership, Authority and Institutional Governance', speaker: 'Dr Sohail Hanif', role: 'CEO of National Zakat Foundation, UK', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's22', date: '27 Nov', dateEn: '27 Nov', dayLabelMs: 'Jumaat, 27 November 2026', dayLabelEn: 'Friday, 27th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 6: SABTU 28 NOV
-            { id: 's23', date: '28 Nov', dateEn: '28 Nov', dayLabelMs: 'Sabtu, 28 November 2026', dayLabelEn: 'Saturday, 28th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '08:30 - 19:00', title: 'The Role of Parliament & Faith in a Multi-Cultural Setting (London Excursion)', speaker: 'Professor Shahid Jameel', role: "Westminster & Institutions of Government | Islamic Cultural Centre, Regent's Park, London", venue: "Westminster & Regent's Park, London", venueGroup: 'External', track: 'Excursion', noteMs: "Lawatan seharian ke London (08:30 – c.19:00), termasuk makan tengah hari dan lawatan ke Islamic Cultural Centre, Regent's Park.", noteEn: "Full-day London excursion (08:30 – c.19:00), including lunch and visit to the Islamic Cultural Centre, Regent's Park." },
-            { id: 's24', date: '28 Nov', dateEn: '28 Nov', dayLabelMs: 'Sabtu, 28 November 2026', dayLabelEn: 'Saturday, 28th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '20:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Dinner upon return from London', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 7: AHAD 29 NOV
-            { id: 's25', date: '29 Nov', dateEn: '29 Nov', dayLabelMs: 'Ahad, 29 November 2026', dayLabelEn: 'Sunday, 29th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '10:00', title: 'Breakfast at the Centre & Free Day', speaker: 'Participants Own Arrangements', role: "Breakfast at the Centre; participants' own arrangements for lunch and dinner", venue: 'Dining Hall / Oxford', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: 'HARI BEBAS: Peserta menguruskan sendiri makan tengah hari dan makan malam.', noteEn: "FREE DAY: Participants' own arrangements for lunch and dinner." },
-
-            // HARI 8: ISNIN 30 NOV
-            { id: 's26', date: '30 Nov', dateEn: '30 Nov', dayLabelMs: 'Isnin, 30 November 2026', dayLabelEn: 'Monday, 30th November 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '10:00', title: 'TRACK A (Civil Service): Leading Reform, Innovation and AI', speaker: 'Dr Mazhar Ali Bari', role: 'Senior Partner, CognoVation; Previously CEO Consultant, Ajlan & Bros; SVP Siemens Saudi Arabia', venue: 'Bukhara Room', venueGroup: 'Bukhara Room', track: 'Track A', noteMs: 'Sesi selari khusus untuk peserta Perkhidmatan Awam (Civil Service).', noteEn: 'Parallel session dedicated to Civil Service track participants.' },
-            { id: 's27', date: '30 Nov', dateEn: '30 Nov', dayLabelMs: 'Isnin, 30 November 2026', dayLabelEn: 'Monday, 30th November 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '10:00', title: 'TRACK B (Religious Service): Islamic Ethics and Decision-Making', speaker: 'Mr Iqbal Ahmad Khan', role: 'CEO, Fajr Capital; Board Member Aster Healthcare; Formerly Founding CEO of HSBC Amanah', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Track B', noteMs: 'Sesi selari khusus untuk peserta Perkhidmatan Agama (Religious Service).', noteEn: 'Parallel session dedicated to Religious Service track participants.' },
-            { id: 's28', date: '30 Nov', dateEn: '30 Nov', dayLabelMs: 'Isnin, 30 November 2026', dayLabelEn: 'Monday, 30th November 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's29', date: '30 Nov', dateEn: '30 Nov', dayLabelMs: 'Isnin, 30 November 2026', dayLabelEn: 'Monday, 30th November 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '14:00', title: 'Industrialization and the Local Economy (Site Visit)', speaker: "BMW's MINI Car Factory", role: 'Industrial & Automotive Manufacturing Visit', venue: "BMW's MINI Car Factory, Oxford", venueGroup: 'External', track: 'Excursion', noteMs: 'Lawatan tapak ke kilang pengeluaran MINI BMW di Oxford.', noteEn: "Site visit to BMW's MINI Car Factory in Oxford." },
-            { id: 's30', date: '30 Nov', dateEn: '30 Nov', dayLabelMs: 'Isnin, 30 November 2026', dayLabelEn: 'Monday, 30th November 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '17:30', title: 'Dinner at Worcester College, Oxford', speaker: 'Worcester College', role: 'Formal Collegiate Dinner', venue: 'Worcester College, Oxford', venueGroup: 'External', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 9: SELASA 1 DIS
-            { id: 's31', date: '1 Dis', dateEn: '1 Dec', dayLabelMs: 'Selasa, 1 Disember 2026', dayLabelEn: 'Tuesday, 1st December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '08:30 - 18:45', title: 'The Judiciary and The City: Supreme Court of the UK (09:30) & The City as Financial Capital (11:15)', speaker: 'Professor Shahid Jameel & Mr Kawsar Zaman', role: 'Supreme Court of the UK | Alderman of the City of London at City Hall', venue: 'Supreme Court & City Hall, London', venueGroup: 'External', track: 'Excursion', noteMs: 'Lawatan ke Mahkamah Agung UK (09:30) dan pengenalan ibu kota kewangan UK di City Hall bersama Alderman Kawsar Zaman (11:15).', noteEn: 'Visit to the Supreme Court of the UK (09:30) & City Hall with Alderman Kawsar Zaman (11:15).' },
-            { id: 's32', date: '1 Dis', dateEn: '1 Dec', dayLabelMs: 'Selasa, 1 Disember 2026', dayLabelEn: 'Tuesday, 1st December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '19:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Dinner upon return from London', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 10: RABU 2 DIS
-            { id: 's33', date: '2 Dis', dateEn: '2 Dec', dayLabelMs: 'Rabu, 2 Disember 2026', dayLabelEn: 'Wednesday, 2nd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'Leading with Sustainability: Systems Thinking for Leaders', speaker: 'Dr Abrar Chaudhury', role: 'Senior Research Fellow, Saïd Business School and Green Templeton College, Oxford', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's34', date: '2 Dis', dateEn: '2 Dec', dayLabelMs: 'Rabu, 2 Disember 2026', dayLabelEn: 'Wednesday, 2nd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '11:15', title: 'TRACK A (Civil Service): Housing, Health, and Social Care', speaker: 'Mr Irfan Suleman', role: 'Civil Servant (MHCLG); Founder & CEO, Muslims in Public Policy', venue: 'Bukhara Room', venueGroup: 'Bukhara Room', track: 'Track A', noteMs: '', noteEn: '' },
-            { id: 's35', date: '2 Dis', dateEn: '2 Dec', dayLabelMs: 'Rabu, 2 Disember 2026', dayLabelEn: 'Wednesday, 2nd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '11:15', title: 'TRACK B (Religious Service): Religious Institutions, Waqf, and Social Finance: Designing for Impact', speaker: 'Professor Muhammad Meki', role: 'Sultan Hassanal Bolkiah Fellow in Islamic Finance, OCIS; Associate Professor, University of Oxford', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Track B', noteMs: '', noteEn: '' },
-            { id: 's36', date: '2 Dis', dateEn: '2 Dec', dayLabelMs: 'Rabu, 2 Disember 2026', dayLabelEn: 'Wednesday, 2nd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's37', date: '2 Dis', dateEn: '2 Dec', dayLabelMs: 'Rabu, 2 Disember 2026', dayLabelEn: 'Wednesday, 2nd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '16:30', title: 'A New International Humanitarian Order: Dignity for All (Special Lecture)', speaker: 'HRH Prince Hassan bin Talal', role: 'Nelson Mandela Fellow, Oxford Centre for Islamic Studies', venue: 'Malaysia Auditorium', venueGroup: 'Malaysia Auditorium', track: 'Plenary', noteMs: 'Syarahan Khas Diraja di Malaysia Auditorium.', noteEn: 'Special Royal Lecture at the Malaysia Auditorium.' },
-            { id: 's38', date: '2 Dis', dateEn: '2 Dec', dayLabelMs: 'Rabu, 2 Disember 2026', dayLabelEn: 'Wednesday, 2nd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '19:00', title: 'Dinner', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 11: KHAMIS 3 DIS
-            { id: 's39', date: '3 Dis', dateEn: '3 Dec', dayLabelMs: 'Khamis, 3 Disember 2026', dayLabelEn: 'Thursday, 3rd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'Economic Development and Finance', speaker: 'Professor Adeel Malik', role: 'Globe Fellow, OCIS; Senior Research Fellow, Lady Margaret Hall, Oxford', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's40', date: '3 Dis', dateEn: '3 Dec', dayLabelMs: 'Khamis, 3 Disember 2026', dayLabelEn: 'Thursday, 3rd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's41', date: '3 Dis', dateEn: '3 Dec', dayLabelMs: 'Khamis, 3 Disember 2026', dayLabelEn: 'Thursday, 3rd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '14:30', title: 'TRACK A (Civil Service): Public Health as a Government Leadership Problem', speaker: 'Professor Shahid Jameel', role: 'Sultan Qaboos Fellow, OCIS; Research Fellow, Green Templeton College', venue: 'Bukhara Room', venueGroup: 'Bukhara Room', track: 'Track A', noteMs: '', noteEn: '' },
-            { id: 's42', date: '3 Dis', dateEn: '3 Dec', dayLabelMs: 'Khamis, 3 Disember 2026', dayLabelEn: 'Thursday, 3rd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '14:30', title: 'TRACK B (Religious Service): Religious Leadership and Crisis Management', speaker: 'Maulana Ibrahim Mohammad Amin', role: 'Abul Hasan Ali Nadwi Fellow and Imam, Oxford Centre for Islamic Studies', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Track B', noteMs: '', noteEn: '' },
-            { id: 's43', date: '3 Dis', dateEn: '3 Dec', dayLabelMs: 'Khamis, 3 Disember 2026', dayLabelEn: 'Thursday, 3rd December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 12: JUMAAT 4 DIS
-            { id: 's44', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'TRACK A (Civil Service): Crisis and Communications in Government & From Strategy to Policy', speaker: 'Mr Fabian Hartwell & Ms Hajarah Chaudhry', role: 'Team Leader, Geopolitics Directorate (FCDO) | Strategy Lead, MHCLG & Co-Chair MHCLG Muslim Network', venue: 'Bukhara Room', venueGroup: 'Bukhara Room', track: 'Track A', noteMs: 'Dua modul berturut-turut untuk Trek Perkhidmatan Awam di Bukhara Room.', noteEn: 'Consecutive morning modules for the Civil Service track in Bukhara Room.' },
-            { id: 's45', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'TRACK B (Religious Service): Challenges in Religious Leadership', speaker: "Dato' Dr Afifi Al-Akiti", role: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow in Theology, Worcester College', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Track B', noteMs: '', noteEn: '', noteId: 'note-religious' },
-            { id: 's46', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: "Lunch and Jumu'ah prayers", speaker: 'OCIS Hospitality & Imam', role: "Lunch & Friday Jumu'ah Prayers", venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's47', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '14:30', title: 'Designing a Social Impact Initiative or Waqf for Johor', speaker: 'Dr Abdulkader Thomas', role: 'Sultan Nazrin Shah Fellow for Islamic Capital Markets, Oxford Centre for Islamic Studies', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: 'Malam: Peserta menguruskan sendiri makan malam.', noteEn: "Evening: Participants' own arrangements for dinner." },
-
-            // HARI 13: SABTU 5 DIS
-            { id: 's48', date: '5 Dis', dateEn: '5 Dec', dayLabelMs: 'Sabtu, 5 Disember 2026', dayLabelEn: 'Saturday, 5th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30 - 18:00', title: "In Shakespeare's Footsteps: Cultural and Theatrical Heritage", speaker: 'Dr Maria Shmygol', role: 'Joint Chair, British Shakespeare Association; Publications & Special Projects Manager, OCIS', venue: 'Stratford-Upon-Avon & RSC Theatre', venueGroup: 'External', track: 'Excursion', noteMs: 'Lawatan ke kampung halaman Shakespeare di Stratford-Upon-Avon serta persembahan di Royal Shakespeare Company Theatre.', noteEn: "Introduction to Shakespeare's home town of Stratford-Upon-Avon and a performance at the Royal Shakespeare Company Theatre." },
-            { id: 's49', date: '5 Dis', dateEn: '5 Dec', dayLabelMs: 'Sabtu, 5 Disember 2026', dayLabelEn: 'Saturday, 5th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '19:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-
-            // HARI 14: AHAD 6 DIS
-            { id: 's50', date: '6 Dis', dateEn: '6 Dec', dayLabelMs: 'Ahad, 6 Disember 2026', dayLabelEn: 'Sunday, 6th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '07:00 - 08:00', title: 'Breakfast at the Centre & Meeting with Johor Student Organisation United Kingdom (JSOUK) in London', speaker: 'Johor Delegation & JSOUK', role: 'Engagement with Johor Students in the United Kingdom', venue: 'London', venueGroup: 'External', track: 'Excursion', noteMs: 'Sarapan awal di OCIS (07:00–08:00) sebelum bertolak ke London untuk pertemuan bersama JSOUK.', noteEn: 'Early breakfast at OCIS (07:00–08:00) prior to departure for London meeting with JSOUK.' },
-
-            // HARI 15: ISNIN 7 DIS
-            { id: 's51', date: '7 Dis', dateEn: '7 Dec', dayLabelMs: 'Isnin, 7 Disember 2026', dayLabelEn: 'Monday, 7th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: 'Return to Oxford, Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Return to Oxford, Lunch & Zuhr Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's52', date: '7 Dis', dateEn: '7 Dec', dayLabelMs: 'Isnin, 7 Disember 2026', dayLabelEn: 'Monday, 7th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '14:30', title: 'Module: Final Assignment (Session 1: Cross-Track Learning & Session 2: Leadership Challenges)', speaker: 'Professor Shahid Jameel', role: 'Group Presentations & Mixed-Group Feedback', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: 'Sesi 1: "What does the other profession understand about leadership that we had underestimated?" | Sesi 2: 3 pegawai awam & 2 pegawai agama membentangkan cabaran kepimpinan sebenar.', noteEn: 'Session 1: "What does the other profession understand about leadership that we had underestimated?" | Session 2: Three civil servants and two religious officers present real-world leadership challenges.' },
-            { id: 's53', date: '7 Dis', dateEn: '7 Dec', dayLabelMs: 'Isnin, 7 Disember 2026', dayLabelEn: 'Monday, 7th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '18:30', title: "Dinner with HE Dato' Mohammed Ridha bin Dato' Abd Kadir", speaker: "HE Dato' Mohammed Ridha bin Dato' Abd Kadir", role: 'State Secretary of Johor', venue: 'Dining Hall', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: 'Majlis Makan Malam Rasmi bersama Setiausaha Kerajaan Johor.', noteEn: 'Official Dinner with the State Secretary of Johor.' },
-
-            // HARI 16: SELASA 8 DIS
-            { id: 's54', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30 - 11:30', title: 'Module: Johor Leadership Action Plan', speaker: 'Professor Shahid Jameel', role: 'Oxford Centre for Islamic Studies', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: 'Pembentangan akhir pelan tindakan strategik untuk Negeri Johor.', noteEn: 'Final presentation of the Johor Leadership Action Plan.', noteId: 'note-kejora' },
-            { id: 's55', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: 'Closing Ceremony presided over by Her Majesty Raja Zarith Sofiah, Queen of Malaysia', speaker: 'Her Majesty Raja Zarith Sofiah', role: 'Queen of Malaysia', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: 'Istiadat Majlis Penutup Rasmi disempurnakan oleh KDYMM Raja Zarith Sofiah.', noteEn: 'Official Closing Ceremony presided over by Her Majesty Raja Zarith Sofiah, Queen of Malaysia.' },
-            { id: 's56', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '13:30', title: 'Luncheon in honour of Her Majesty Raja Zarith Sofiah', speaker: 'Dr Farhan Nizami', role: 'Director of the Oxford Centre for Islamic Studies', venue: 'Dining Hall', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: 'Majlis Santapan Tengah Hari bagi memuliakan keberangkatan KDYMM Raja Zarith Sofiah.', noteEn: 'Luncheon in honour of Her Majesty Raja Zarith Sofiah hosted by Dr Farhan Nizami.' }
-        ];
-
-        // =========================================================================
-        // 2. PANGKALAN DATA BIOGRAFI LENGKAP PENCERAMAH & TETAMU KEHORMAT
-        // =========================================================================
-        const speakersData = [
+        const newsLinksData = [
             {
-                id: 'sp1',
-                name: 'Tan Sri Abdul Wahid bin Omar',
-                title: 'Former Chairman of Bursa Malaysia & UKM; Former Minister of Economic Planning',
-                domain: 'Governance',
-                domainLabelMs: 'Tadbir Urus & Korporat',
-                domainLabelEn: 'Governance & Corporate',
-                bio: "Tan Sri Abdul Wahid bin Omar has most recently served as Chairman of the Bursa Malaysia and as the chairman of the National University of Malaysia (UKM). He was the President & CEO of Maybank: Malaysia's largest publicly listed company and one of the largest financial services groups in Southeast Asia. He was appointed as Senator and Minister in the Prime Minister's Department in charge of Economic Planning and was the Group Chairman of the Permodalan Nasional Berhad (PNB), one of Malaysia's largest fund management companies. During an illustrious career, he managed the restructuring and development of UEM Group, Telekom Malaysia, and Maybank. He comes from Johor."
+                id: 'news1',
+                platform: 'Facebook',
+                tagMs: 'Siaran Berita Rasmi 1',
+                tagEn: 'Official News Post 1',
+                titleMs: 'Liputan Program Kepimpinan Eksekutif Raja Zarith Sofiah (OCIS)',
+                titleEn: 'Her Majesty Raja Zarith Sofiah Executive Leadership Programme Coverage',
+                descMs: 'Perkongsian rasmi di Facebook mengenai perjalanan dan aktiviti delegasi Johor sepanjang program di Oxford & London.',
+                descEn: 'Official Facebook post highlighting the Johor delegation’s journey and key activities throughout the programme in Oxford & London.',
+                url: 'https://www.facebook.com/share/p/1FKSWhzPHF/?mibextid=wwXIfr',
+                accent: 'blue'
             },
             {
-                id: 'sp2',
-                name: "Dato' Dr Afifi Al-Akiti",
-                title: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow, Worcester College, Oxford',
-                domain: 'Islamic',
-                domainLabelMs: 'Pengajian Islam & Teologi',
-                domainLabelEn: 'Islamic Studies & Theology',
-                bio: "Dato' Dr Afifi Al-Akiti is the Kuwait Fellow in Islamic Studies at the Oxford Centre for Islamic Studies and Islamic Centre Lecturer in Islamic Studies at the Faculty of Theology, University of Oxford, as well as College Lecturer in World Religions at Worcester College. Aside from his teaching and supervising duties for the University, he is the joint editor of the Journal of Islamic Studies (Oxford University Press, 1990–). His areas of expertise are Islamic theology, philosophy and science."
+                id: 'news2',
+                platform: 'Facebook',
+                tagMs: 'Siaran Berita Rasmi 2',
+                tagEn: 'Official News Post 2',
+                titleMs: 'Perkembangan & Sorotan Sesi Kepimpinan di United Kingdom',
+                titleEn: 'Leadership Sessions Highlights & Updates in the United Kingdom',
+                descMs: 'Hantaran berita terkini di Facebook memaparkan penglibatan peserta perkhidmatan awam dan agama bersama tokoh akademik Oxford.',
+                descEn: 'Latest Facebook news update featuring civil and religious service participants engaging with Oxford scholars and leaders.',
+                url: 'https://www.facebook.com/share/p/1EKFPhrTMD/?mibextid=wwXIfr',
+                accent: 'blue'
             },
             {
-                id: 'sp3',
-                name: 'Dr Simon Kay',
-                title: 'Executive Coach (ICF PCC); Former Head of International Operations, Wellcome Trust UK',
-                domain: 'Leadership',
-                domainLabelMs: 'Kepimpinan & Bimbingan',
-                domainLabelEn: 'Leadership & Coaching',
-                bio: "Dr Simon Kay was Head of International Operations and Partnerships at Wellcome Trust, UK for nine years, where he led its funding operations in South East Asia, India and Africa. He holds a PhD in Immunology and an MSc in Coaching and Behavioural Change. He is an International Coaching Federation (ICF) Professional Certified Coach with more than 1,300 hours of coaching experience. His international and cross-cultural experience includes 26 years with the British Council, with postings in Singapore, Bangladesh, Nigeria, Sudan, Russia and the UK."
-            },
-            {
-                id: 'sp4',
-                name: 'Dr Basil Mustafa',
-                title: 'Senior Associate Member, Oxford Centre for Islamic Studies',
-                domain: 'Leadership',
-                domainLabelMs: 'Kepimpinan & Tadbir Urus',
-                domainLabelEn: 'Leadership & Governance',
-                bio: "Dr Basil Mustafa is a former Fellow and current Senior Associate Member of the Oxford Centre for Islamic Studies. With a special interest in e-learning and training programmes, he has taught courses at the University of Oxford and contributed to leadership development programmes at the Saïd Business School, Oxford. He has served as lead coach for several corporate and public leadership trainings in the UK and overseas."
-            },
-            {
-                id: 'sp5',
-                name: 'Ms Sarah Joseph OBE',
-                title: 'Writer, Broadcaster & Founder of EMEL',
-                domain: 'Leadership',
-                domainLabelMs: 'Komunikasi & Nilai Kepimpinan',
-                domainLabelEn: 'Communication & Values',
-                bio: "Ms Sarah Joseph OBE is a writer, broadcaster, a well-known public speaker, and entrepreneur. Known for her independent and innovative thinking, she has addressed audiences the world over from South Asia's leading CEOs at the Khazanah Mega Trends Forum in Malaysia to worshipers at Westminster Abbey in London; from educationalists in Singapore to academics in Georgetown University in Washington. She has spent almost 25 years in various forms of media, and in 2003 she founded EMEL - a brand which first created the concept and then detailed the progression of Muslim Lifestyle. She was awarded an OBE in the June 2004 Queen's Birthday Honour's List for services to interfaith dialogue and the promotion of women's rights, and has been listed as one of the UK's most powerful Muslims in the Muslim Power 100."
-            },
-            {
-                id: 'sp6',
-                name: 'Dr Veronika Poier',
-                title: 'Fellow in the History of Islamic Art, OCIS; Associate Curator, History of Science Museum',
-                domain: 'Leadership',
-                domainLabelMs: 'Warisan Budaya & Kesenian',
-                domainLabelEn: 'Cultural Heritage & Art',
-                bio: "Dr Veronika Poier is Fellow in the History of Islamic Art and Material Culture at the Oxford Centre for Islamic Studies and Associate Curator at the History of Science Museum, Oxford. She holds a PhD in the History of Art and Architecture from Harvard University and has previously taught Art History at Harvard, Political Humanities at Sciences Po and Islamic Art at Vienna University. Her research focuses on knowledge exchange among artistic and scientific communities, and she has also worked at UNESCO on capacity building and the preservation of skills in the context of the reconstruction of heritage sites in Syria and Iraq."
-            },
-            {
-                id: 'sp7',
-                name: 'Ms Samrah Khan',
-                title: 'Cyber Security Analyst (CFC & Solis); Non-Executive Director, Panchariya Cyber Security',
-                domain: 'Tech',
-                domainLabelMs: 'Keselamatan Siber & Digital',
-                domainLabelEn: 'Cybersecurity & Digital',
-                bio: "Ms Samrah Khan is a Cyber Security Analyst working across CFC, one of Europe's leading cyber insurance providers, and its sister company, Solis. She holds a Master's degree in Cyber Crime and specialises in Threat Intelligence and Managed Detection and Response. Beyond her corporate role, Samrah serves as a Non-Executive Director at Panchariya Cyber Security, contributing to initiatives that bridge the global cybersecurity divide and strengthen digital resilience in remote and underserved nations. She also leads a Women in Tech forum within her company, championing greater access to cybersecurity careers and creating opportunities for women from diverse backgrounds to enter, develop and thrive in the industry."
-            },
-            {
-                id: 'sp8',
-                name: 'Mr Varun Pathak',
-                title: 'CTO of Techniki IT Solutions; Cybersecurity Consultant & Global Trainer',
-                domain: 'Tech',
-                domainLabelMs: 'Keselamatan Siber & Digital',
-                domainLabelEn: 'Cybersecurity & Digital',
-                bio: "Mr Varun Pathak is an established cybersecurity consultant, incident response specialist and global trainer with more than a decade of experience. He has delivered over 800 training sessions and empowered more than 100,000 professionals across government, finance, telecom, healthcare and critical infrastructure sectors. As CTO of Techniki IT Solutions, Varun blends hands-on consulting with impactful education to help organizations defend, respond and recover from cyber threats."
-            },
-            {
-                id: 'sp9',
-                name: 'Dr Sohail Hanif',
-                title: 'CEO of the National Zakat Foundation, UK',
-                domain: 'Islamic',
-                domainLabelMs: 'Pengajian Islam & Institusi Zakat',
-                domainLabelEn: 'Islamic Studies & Zakat',
-                bio: "Dr Sohail Hanif is CEO of the National Zakat Foundation, UK. Prior to this, he was BA Manager and Lecturer at Cambridge Muslim College, NZF's Head of Research and Development, and Head of Sciences at Qasid Arabic Institute in Amman. His PhD on Islamic legal epistemology, awarded by the University of Oxford, won the 2019 prize of the British Association for Islamic Studies. He has lectured widely on Islamic law and Qur'anic studies in academic, public and traditional settings."
-            },
-            {
-                id: 'sp10',
-                name: 'Dr Mazhar Ali Bari',
-                title: 'Senior Partner at CognoVation (Riyadh); Former SVP, Siemens Saudi Arabia',
-                domain: 'Tech',
-                domainLabelMs: 'Inovasi, AI & Teknologi',
-                domainLabelEn: 'Innovation, AI & DeepTech',
-                bio: "Dr Mazhar Ali Bari is a Cambridge-trained physicist, and an expert in deeptech and cleantech, with over 20 years of industry experience. He excels in business analysis, operational efficiency, strategy development, and techno-economic analysis, and is skilled in leadership and fostering cross-functional collaboration, forming high-impact teams and valuable partnerships. He is a Senior Partner at CognoVation, a lean technology company based in Riyadh, Saudi Arabia. He previously served as CEO Consultant for Ajlan & Bros, and Senior Vice President of Technology and Innovation at Siemens Saudi Arabia."
-            },
-            {
-                id: 'sp11',
-                name: 'Mr Iqbal Ahmad Khan',
-                title: 'CEO of Fajr Capital; Founding CEO of HSBC Amanah',
-                domain: 'Islamic',
-                domainLabelMs: 'Kewangan Islam & Etika',
-                domainLabelEn: 'Islamic Finance & Ethics',
-                bio: "Mr Iqbal Ahmad Khan is the Chief Executive Officer of Fajr Capital. He is also a member of the Board of Directors of Aster Healthcare, Cravia Group and MENA Infrastructure. Prior to Fajr Capital, he was the founding CEO of HSBC Amanah, where he built the business and its team over eight years into one of the fastest growing and most successful emerging businesses in the HSBC Group. He is a long-time advocate of the Islamic financial services industry, serving as an advisor to government initiatives in Brunei, Malaysia, Saudi Arabia, Singapore, United Arab Emirates and the United Kingdom."
-            },
-            {
-                id: 'sp12',
-                name: 'Mr Kawsar Zaman',
-                title: 'Alderman of the City of London; Barrister',
-                domain: 'Governance',
-                domainLabelMs: 'Perundangan & Kewangan Global',
-                domainLabelEn: 'Law & Global Finance',
-                bio: "Mr Kawsar Zaman is an Alderman of the City of London. He is an experienced barrister enjoying a diverse practice, with particular expertise in Employment, Regulatory and Public Law. He graduated with a first-class law degree from the London School of Economics, before reading for the BCL at Oxford University as an OCIS Scholar, and then the LLM at Harvard Law School, where he was Fulbright Scholar. In 2009, he held a Prime Minister's Global Fellowship under Gordon Brown."
-            },
-            {
-                id: 'sp13',
-                name: 'Dr Abrar Chaudhury',
-                title: 'Senior Research Fellow, Saïd Business School & Green Templeton College, Oxford',
-                domain: 'Governance',
-                domainLabelMs: 'Kelestarian & Pemikiran Sistem',
-                domainLabelEn: 'Sustainability & Systems Thinking',
-                bio: "Dr Abrar Chaudhury is a Senior Research Fellow at the University of Oxford's Saïd Business School and Green Templeton College. With over 25 years of global experience in bridging research and practice, his expertise spans climate resilience, climate finance, business sustainability and strategy implementation. He co-leads the Sustainability and Systems Transformation Learning Lab at Oxford's Skoll Centre and supports the United Nations Development Programme on blended finance for scaling climate resilience in emerging countries. At Oxford, he teaches and directs programmes in the MBA, EMBA, MSc, and Executive Education portfolios."
-            },
-            {
-                id: 'sp14',
-                name: 'Mr Irfan Suleman',
-                title: 'UK Civil Servant (MHCLG); Founder & CEO, Muslims in Public Policy',
-                domain: 'Governance',
-                domainLabelMs: 'Dasar Awam & Kesejahteraan Sosial',
-                domainLabelEn: 'Public Policy & Social Care',
-                bio: "Mr Irfan Suleman is a UK civil servant and Founder and CEO of Muslims in Public Policy. Within the Ministry of Housing, Communities and Local Government, he oversees the funding and governance of Housing Support and Drug and Alcohol Treatment. Previously, he was a Housing Policy Lead reshaping the National Planning Policy Framework (NPPF), and shaping Government guarantees in the National Housing Delivery Fund. Before joining the Civil Service, he was a Strategic Commissioner at the London Borough of Redbridge. He is certified in Leadership & Management (Level 7), the flagship local government leadership programme."
-            },
-            {
-                id: 'sp15',
-                name: 'Professor Muhammad Meki',
-                title: 'Sultan Hassanal Bolkiah Fellow in Islamic Finance, OCIS; Associate Professor, Oxford',
-                domain: 'Islamic',
-                domainLabelMs: 'Waqf & Kewangan Sosial',
-                domainLabelEn: 'Waqf & Social Finance',
-                bio: "Professor Muhammad Meki is Sultan Hassanal Bolkiah Fellow in Islamic Finance at the Oxford Centre for Islamic Studies, and Associate Professor, Oxford Department of International Development, Oxford University. His research focuses on the effect of equity-like (musharakah-based) microfinance contracts, on the investment and growth of microenterprises in developing countries. He is an Associate of Pembroke College, Oxford, and an Affiliated Professor at the Abdul Latif Jameel Poverty Action Lab (J-PAL). Prior to his research training, he worked on financial markets at Bank of America and Deutsche Bank."
-            },
-            {
-                id: 'sp16',
-                name: 'Professor Adeel Malik',
-                title: 'Globe Fellow, OCIS; Senior Research Fellow, Lady Margaret Hall, Oxford',
-                domain: 'Governance',
-                domainLabelMs: 'Pembangunan Ekonomi & Politik',
-                domainLabelEn: 'Economic Development & Policy',
-                bio: "Professor Adeel Malik is Globe Fellow at the Oxford Centre for Islamic Studies, the Islamic Centre Lecturer in the Economies of Muslim Societies at the Oxford Department of International Development, University of Oxford, and a Senior Research Fellow at Lady Margaret Hall, Oxford. He is an economist with a strong multi-disciplinary orientation, whose research focuses on the political economy of development in Muslim societies with a regional focus on the Middle East and North Africa. He is also a Senior Associate of the Cairo-based Economic Research Forum, Senior Fellow of the Policy Initiative in Beirut, and Research Fellow of CERP in Pakistan."
-            },
-            {
-                id: 'sp17',
-                name: 'Professor Shahid Jameel',
-                title: 'Programme Coordinator; Sultan Qaboos bin Said Fellow, OCIS; Green Templeton College',
-                domain: 'Governance',
-                domainLabelMs: 'Penyelaras Utama & Kesihatan Awam',
-                domainLabelEn: 'Programme Coordinator & Public Health',
-                bio: "Professor Shahid Jameel is Centre Coordinator, Sultan Qaboos bin Said Fellow at the Oxford Centre for Islamic Studies, where he leads the project on 'Science, Technology and Environment in Muslim Societies', and is also a Research Fellow at Green Templeton College, Oxford. His research is focussed on the impacts of climate change and disruptive and emerging technologies on Muslim societies. With over 40 years of experience as a researcher, academic leader and CEO of a large biomedical research charity, he has managed people and funds. For his work on COVID-19 he was named among Apolitical's 100 Most Influential Academics in Government."
-            },
-            {
-                id: 'sp18',
-                name: 'Maulana Ibrahim Mohammad Amin',
-                title: 'Abul Hasan Ali Nadwi Fellow and Imam, Oxford Centre for Islamic Studies',
-                domain: 'Islamic',
-                domainLabelMs: 'Kepimpinan Agama & Pengurusan Krisis',
-                domainLabelEn: 'Religious Leadership & Crisis',
-                bio: "Maulana Ibrahim Mohammad Amin is the Abul Hasan Ali Nadwi Fellow and Imam at the Oxford Centre for Islamic Studies. He received his early training in Qur'anic recitation and memorization in Kuwait, his formal training in Islamic Sciences in India and graduated from Darul Uloom Al-Arabiya Al-Islamiyya, Bury, UK. He is a member of the Oxford University Chaplains network and serves as a Muslim chaplain to the students of the University."
-            },
-            {
-                id: 'sp19',
-                name: 'Mr Fabian Hartwell',
-                title: 'Team Leader, Geopolitics Directorate, Foreign, Commonwealth and Development Office (FCDO)',
-                domain: 'Governance',
-                domainLabelMs: 'Komunikasi Krisis & Geopolitik',
-                domainLabelEn: 'Crisis Communications & Geopolitics',
-                bio: "Mr Fabian Hartwell is a UK civil servant, currently a Team Leader in the Geopolitics Directorate in the Foreign, Commonwealth and Development Office. He has served as the Regional Trade and Development Advisor for South and Southeast Asia for FCDO, and has worked on UK post-Brexit trading strategy. Prior to FCDO, he also served as Private Secretary in the Department for Environment, Food and Rural Affairs. His skills include public diplomacy, stakeholder engagement, and policy analysis."
-            },
-            {
-                id: 'sp20',
-                name: 'Ms Hajarah Chaudhry',
-                title: 'Strategy Lead, Ministry of Housing, Communities and Local Government (MHCLG)',
-                domain: 'Governance',
-                domainLabelMs: 'Strategi & Dasar Sektor Awam',
-                domainLabelEn: 'Public Sector Strategy & Policy',
-                bio: "Ms Hajarah Chaudhry is a UK Civil Servant with experience spanning national resilience, crisis preparedness and public sector strategy. Currently a strategy lead at the Ministry of Housing, Communities and Local Government, she has worked in the Cabinet Office's resilience and contingencies arm (now COBR Unit), delivered a major strategic plan to accelerate the pace of building remediation and shaped best-practice sharing across England's police forces. She currently heads up strategic resilience planning for the Fire and Rescue sector, alongside co-chairing the MHCLG Muslim Network. Hajarah is an alumna of the University of Oxford, holding a MSc from the School of Global and Area Studies, and OCIS' Young Muslim Leadership Programme."
-            },
-            {
-                id: 'sp21',
-                name: 'Dr Abdulkader Thomas',
-                title: 'Sultan Nazrin Shah Fellow for Islamic Capital Markets, OCIS',
-                domain: 'Islamic',
-                domainLabelMs: 'Pasaran Modal Islam & Waqf Johor',
-                domainLabelEn: 'Islamic Capital Markets & Johor Waqf',
-                bio: "Dr Abdulkader Thomas is the Sultan Nazrin Shah Fellow for Islamic Capital Markets at the Oxford Centre for Islamic Studies. His interdisciplinary research addresses Islamic finance from the perspectives of fiqh, law, and public policy. An economist trained at the University of Chicago (USA) and SOAS (UK), he has taught Islamic finance and markets at institutions in Bahrain and Saudi Arabia, and has led research-based projects to support regulatory developments in the US, UK, West Africa, and the Gulf."
-            },
-            {
-                id: 'sp22',
-                name: 'Dr Maria Shmygol',
-                title: 'Joint Chair, British Shakespeare Association; Publications & Special Projects Manager, OCIS',
-                domain: 'Leadership',
-                domainLabelMs: 'Warisan Sastera & Teater',
-                domainLabelEn: 'Literary & Theatrical Heritage',
-                bio: "Dr Maria Shmygol is the Joint Chair of the British Shakespeare Association, and Publications and Special Projects Manager at the Oxford Centre for Islamic Studies. With a PhD in English Literature, she specializes in textual editing and is a general editor for the Malone Society. She has prepared scholarly editions of William Percy's The Aphrodysial (1602) and the German play Tito Andronico (1620). She is assistant editor of the Oxford Complete Works of John Marston and has co-edited a special issue of the Shakespeare journal on the theme of 'Shakespeare in Action'."
-            },
-            // Tetamu Diraja & Kehormat Tambahan dalam Jadual
-            {
-                id: 'sp23',
-                name: 'Her Majesty Raja Zarith Sofiah (KDYMM Raja Permaisuri Agong)',
-                title: 'Queen of Malaysia | Royal Patron of the Executive Leadership Programme',
-                domain: 'Dignitary',
-                domainLabelMs: 'Penaung Diraja',
-                domainLabelEn: 'Royal Patron',
-                bio: "Her Majesty Raja Zarith Sofiah, Queen of Malaysia, graciously presides over the Closing Ceremony of the Her Majesty Raja Zarith Sofiah Executive Leadership Programme on Tuesday, 8th December 2026 in the Lower Hall, Oxford Centre for Islamic Studies, in collaboration with Yayasan Raja Zarith Sofiah Negeri Johor and Akademi Perkhidmatan Tadbir Negeri Johor."
-            },
-            {
-                id: 'sp24',
-                name: 'HRH Prince Hassan bin Talal',
-                title: 'Nelson Mandela Fellow, Oxford Centre for Islamic Studies',
-                domain: 'Dignitary',
-                domainLabelMs: 'Tetamu Kehormat Diraja',
-                domainLabelEn: 'Royal Dignitary',
-                bio: "HRH Prince Hassan bin Talal is a Nelson Mandela Fellow at the Oxford Centre for Islamic Studies. His Royal Highness delivers the special lecture titled 'A New International Humanitarian Order: Dignity for All' on Wednesday, 2nd December 2026 at the Malaysia Auditorium, OCIS."
-            },
-            {
-                id: 'sp25',
-                name: "HE Dato' Mohammed Ridha bin Dato' Abd Kadir",
-                title: 'State Secretary of Johor (Setiausaha Kerajaan Johor)',
-                domain: 'Dignitary',
-                domainLabelMs: 'Kepimpinan Tertinggi Negeri Johor',
-                domainLabelEn: 'Johor State Leadership',
-                bio: "HE Dato' Mohammed Ridha bin Dato' Abd Kadir is the State Secretary of Johor, hosting and joining participants for the Official Dinner on Monday, 7th December 2026 in the Dining Hall, OCIS ahead of the Johor Leadership Action Plan presentation."
-            },
-            {
-                id: 'sp26',
-                name: 'Dr Farhan Nizami',
-                title: 'Director of the Oxford Centre for Islamic Studies (OCIS)',
-                domain: 'Dignitary',
-                domainLabelMs: 'Pengarah OCIS',
-                domainLabelEn: 'Director of OCIS',
-                bio: "Dr Farhan Nizami is the Founder Director of the Oxford Centre for Islamic Studies (OCIS), hosting the Royal Luncheon in honour of Her Majesty Raja Zarith Sofiah, Queen of Malaysia on Tuesday, 8th December 2026."
-            },
-            {
-                id: 'sp27',
-                name: 'Dr Steven Monroe',
-                title: 'National University of Singapore (NUS)',
-                domain: 'Governance',
-                domainLabelMs: 'Sains Politik & Reformasi',
-                domainLabelEn: 'Political Science & Reform',
-                bio: "Dr Steven Monroe from the National University of Singapore (NUS) delivers the lecture titled 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World' on Wednesday, 25th November 2026 in the Jerusalem Room, OCIS."
+                id: 'news3',
+                platform: 'Google Drive',
+                tagMs: 'Arkib Media & Dokumentasi',
+                tagEn: 'Media & Documentation Archive',
+                titleMs: 'Folder Kongsi Google Drive — Galeri Foto, Bahan & Laporan',
+                titleEn: 'Shared Google Drive Folder — Photo Gallery, Materials & Reports',
+                descMs: 'Repositori berpusat bagi koleksi gambar rasmi, bahan pembentangan, dan dokumen sokongan program untuk rujukan peserta dan urus setia.',
+                descEn: 'Centralised repository containing official photographs, presentation decks, and supporting programme documents for participants and secretariat.',
+                url: 'https://drive.google.com/drive/folders/1S9o4STG2kv_KnCRQBhsEL2zqJ8U1nQTC?usp=sharing',
+                accent: 'emerald'
             }
         ];
 
@@ -1335,400 +1064,465 @@
             renderMilestones();
             renderOpsGuide();
             renderVenueMatrix();
+            renderNewsLinks();
+            renderNotesFilterBar();
+            renderNotes();
             renderSchedule();
             renderSpeakers();
             renderChecklist();
-            renderNotesFilterBar();
-            renderNotes();
             updateKPIs();
             initCharts();
         }
 
+        // =========================================================================
+        // 5B. FUNGSI PAPARAN TONGGAK, LOGISTIK, HUBUNGAN, BERITA & MODAL
+        // =========================================================================
         function renderMilestones() {
             const grid = document.getElementById('milestonesGrid');
-            grid.innerHTML = milestonesData.map(m => {
-                const date = currentLang === 'ms' ? m.dateMs : m.dateEn;
-                const badge = currentLang === 'ms' ? m.badgeMs : m.badgeEn;
-                const title = currentLang === 'ms' ? m.titleMs : m.titleEn;
-                const desc = currentLang === 'ms' ? m.descMs : m.descEn;
+            if (!grid) return;
 
-                if (m.isRoyal) {
-                    return `
-                    <div class="p-4 rounded-xl bg-gradient-to-br from-royal-navy to-royal-blue text-white border border-royal-amber shadow-md">
-                        <div class="flex items-center justify-between text-xs font-bold ${m.dateClass} mb-1.5">
-                            <span>${date}</span>
-                            <span class="px-2 py-0.5 ${m.badgeClass} rounded-md text-[10px]">${badge}</span>
-                        </div>
-                        <h4 class="font-semibold text-sm text-white">${title}</h4>
-                        <p class="text-xs text-slate-200 mt-1">${desc}</p>
-                    </div>`;
-                }
+            grid.innerHTML = milestonesData.map(m => {
+                const dateLabel = currentLang === 'ms' ? m.dateMs : m.dateEn;
+                const badgeLabel = currentLang === 'ms' ? m.badgeMs : m.badgeEn;
+                const titleLabel = currentLang === 'ms' ? m.titleMs : m.titleEn;
+                const descLabel = currentLang === 'ms' ? m.descMs : m.descEn;
+                const isRoyal = Boolean(m.isRoyal);
 
                 return `
-                <div class="p-4 rounded-xl bg-royal-ivory border border-slate-200/70 hover:border-royal-gold transition-all">
-                    <div class="flex items-center justify-between text-xs font-bold ${m.dateClass} mb-1.5">
-                        <span>${date}</span>
-                        <span class="px-2 py-0.5 ${m.badgeClass} rounded-md text-[10px]">${badge}</span>
+                    <div class="p-4 rounded-xl border ${isRoyal ? 'border-royal-gold bg-gradient-to-b from-royal-lightGold/30 to-white shadow-sm' : 'border-slate-200/80 bg-royal-ivory/60'} flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold tracking-wider uppercase ${m.dateClass}">${dateLabel}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${m.badgeClass}">${badgeLabel}</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-sm text-royal-navy leading-snug">${titleLabel}</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${descLabel}</p>
+                        </div>
                     </div>
-                    <h4 class="font-semibold text-sm text-royal-navy">${title}</h4>
-                    <p class="text-xs text-slate-600 mt-1">${desc}</p>
-                </div>`;
+                `;
             }).join('');
         }
 
         function renderOpsGuide() {
             const list = document.getElementById('opsGuideList');
-            if (currentLang === 'ms') {
-                list.innerHTML = `
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">01.</span><span><strong class="text-white">Peranti Wajib (27 Nov):</strong> Setiap peserta mesti membawa komputer riba (laptop) atau tablet untuk bengkel <em>Cyber Hygiene and Cybersecurity</em>.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">02.</span><span><strong class="text-white">Bimbingan Peribadi Dr Simon Kay:</strong> Setiap peserta layak menempah 1 sesi coaching individu. Tarikh akhir tempahan ialah <strong>21 Disember</strong>.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">03.</span><span><strong class="text-white">Sajian Persendirian:</strong> Peserta perlu menguruskan sendiri makan tengah hari & makan malam pada <strong>Ahad, 29 Nov</strong> (Hari Bebas) serta makan malam pada <strong>Jumaat, 4 Dis</strong>.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">04.</span><span><strong class="text-white">Struktur Tugasan Akhir (7 Dis):</strong> Sesi 1 merangkumi pembentangan kumpulan <em>Cross-Track Learning</em>; Sesi 2 melibatkan pembentangan kes sebenar oleh <strong>3 pegawai tadbir awam</strong> dan <strong>2 pegawai hal ehwal agama</strong>.</span></li>
-                `;
-            } else {
-                list.innerHTML = `
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">01.</span><span><strong class="text-white">Required Device (27 Nov):</strong> Each participant will require a laptop or tablet for the <em>Cyber Hygiene and Cybersecurity</em> workshop.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">02.</span><span><strong class="text-white">Private Coaching with Dr Simon Kay:</strong> Each participant is entitled to book 1 individual coaching session. Please book by <strong>21 December</strong>.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">03.</span><span><strong class="text-white">Own Meal Arrangements:</strong> Participants make their own arrangements for lunch and dinner on <strong>Sunday, 29 Nov</strong> (Free Day) and dinner on <strong>Friday, 4 Dec</strong>.</span></li>
-                    <li class="flex items-start gap-2.5"><span class="text-royal-amber font-bold mt-0.5">04.</span><span><strong class="text-white">Final Assignment Structure (7 Dec):</strong> Session 1 features group presentations on <em>Cross-Track Learning</em>; Session 2 involves real-world leadership challenges presented by <strong>3 civil servants</strong> and <strong>2 religious officers</strong>.</span></li>
-                `;
-            }
+            if (!list) return;
+
+            const items = currentLang === 'ms' ? [
+                '<strong>Bimbingan Dr Simon Kay:</strong> Setiap peserta berhak menempah sesi bimbingan peribadi individu (tarikh akhir tempahan: <strong>21 Disember</strong>).',
+                '<strong>Bengkel Keselamatan Siber (27 Nov):</strong> Setiap peserta wajib membawa <strong>komputer riba (laptop) atau tablet</strong>.',
+                '<strong>Aturan Makan Sendiri:</strong> Peserta menguruskan makan tengah hari & malam sendiri pada <strong>Ahad, 29 Nov</strong> (Hari Bebas) dan makan malam pada <strong>Jumaat, 4 Dis</strong>.',
+                '<strong>Tugasan Akhir (7 Dis):</strong> Sesi 1 membincangkan <em>Cross-Track Learning</em>; Sesi 2 melibatkan <strong>3 pegawai awam</strong> dan <strong>2 pegawai agama</strong> membentangkan cabaran kepimpinan sebenar.'
+            ] : [
+                '<strong>Dr Simon Kay Coaching:</strong> Each participant is entitled to book an individual private coaching session (book by <strong>21 December</strong>).',
+                '<strong>Cybersecurity Workshop (27 Nov):</strong> Each participant will require a <strong>laptop or tablet</strong>.',
+                '<strong>Own Dining Arrangements:</strong> Participants make their own lunch & dinner arrangements on <strong>Sunday, 29 Nov</strong> (Free Day) and dinner on <strong>Friday, 4 Dec</strong>.',
+                '<strong>Final Assignment (7 Dec):</strong> Session 1 covers <em>Cross-Track Learning</em>; Session 2 features <strong>3 civil servants</strong> and <strong>2 religious officers</strong> presenting real-world leadership challenges.'
+            ];
+
+            list.innerHTML = items.map(txt => `<li class="flex items-start gap-2"><span class="text-royal-amber mt-0.5">•</span><span>${txt}</span></li>`).join('');
         }
 
         function renderVenueMatrix() {
             const grid = document.getElementById('venueMatrixGrid');
-            grid.innerHTML = venueMatrixData.map(v => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <span class="font-bold text-royal-navy block text-sm">${v.title}</span>
-                    <span class="text-slate-600 mt-1 block">${currentLang === 'ms' ? v.descMs : v.descEn}</span>
-                </div>
-            `).join('');
+            if (!grid) return;
+
+            grid.innerHTML = venueMatrixData.map(v => {
+                const desc = currentLang === 'ms' ? v.descMs : v.descEn;
+                return `
+                    <div class="p-3.5 rounded-xl bg-royal-ivory border border-slate-200/70">
+                        <h4 class="font-bold text-royal-navy text-xs sm:text-sm mb-1">📍 ${v.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">${desc}</p>
+                    </div>
+                `;
+            }).join('');
         }
 
-        let toastTimeout;
-        function showToast(msg) {
+        function renderNewsLinks() {
+            const grid = document.getElementById('newsLinksGrid');
+            if (!grid) return;
+            const dict = i18n[currentLang];
+
+            grid.innerHTML = newsLinksData.map(item => {
+                const tag = currentLang === 'ms' ? item.tagMs : item.tagEn;
+                const title = currentLang === 'ms' ? item.titleMs : item.titleEn;
+                const desc = currentLang === 'ms' ? item.descMs : item.descEn;
+                const isDrive = item.platform === 'Google Drive';
+                const badgeStyle = isDrive
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : 'bg-blue-100 text-blue-800 border-blue-200';
+                const icon = isDrive ? '📁' : '📘';
+
+                return `
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-royal-gold transition-all flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${badgeStyle}">${icon} ${item.platform}</span>
+                                <span class="text-[11px] font-semibold text-slate-400">${tag}</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-royal-navy leading-snug">${title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${desc}</p>
+                            <p class="text-[11px] text-slate-400 break-all bg-royal-ivory p-2.5 rounded-lg border border-slate-200/60">${item.url}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-royal-navy text-white text-xs font-semibold hover:bg-royal-blue transition-colors">
+                                ${dict.openLinkBtn}
+                            </a>
+                            <button onclick="copyToClipboard('${item.url}', currentLang === 'ms' ? 'Pautan ${item.platform} disalin!' : '${item.platform} link copied!')" class="px-3.5 py-2.5 rounded-xl bg-royal-ivory text-royal-navy border border-slate-200 hover:border-royal-gold text-xs font-semibold transition-colors">
+                                ${dict.copyLinkBtn}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            if (!container) return;
+            const dict = i18n[currentLang];
+
+            container.innerHTML = checklistState.map(item => {
+                const text = currentLang === 'ms' ? item.textMs : item.textEn;
+                const cat = currentLang === 'ms' ? item.categoryMs : item.categoryEn;
+                const deadline = currentLang === 'ms' ? item.deadlineMs : item.deadlineEn;
+
+                return `
+                    <div onclick="toggleChecklistItem('${item.id}')" class="cursor-pointer p-4 rounded-xl border ${item.done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-royal-ivory/60 border-slate-200/80 hover:border-royal-gold'} transition-all flex items-start gap-3.5">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} class="mt-1 w-4 h-4 accent-royal-navy rounded cursor-pointer pointer-events-none">
+                        <div class="flex-1 space-y-1">
+                            <p class="text-xs sm:text-sm font-medium ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}">${text}</p>
+                            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-semibold">${cat}</span>
+                                <span class="text-royal-gold font-semibold">${dict.targetDate}: ${deadline}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleChecklistItem(id) {
+            checklistState = checklistState.map(item => item.id === id ? { ...item, done: !item.done } : item);
+            saveState();
+            renderChecklist();
+        }
+
+        function addCustomTask(event) {
+            event.preventDefault();
+            const input = document.getElementById('newTaskInput');
+            const val = (input.value || '').trim();
+            if (!val) return;
+
+            checklistState.push({
+                id: 'custom-' + Date.now(),
+                textMs: val,
+                textEn: val,
+                categoryMs: 'Nota Penyelaras',
+                categoryEn: 'Coordinator Note',
+                deadlineMs: 'Program',
+                deadlineEn: 'Programme',
+                done: false
+            });
+
+            input.value = '';
+            saveState();
+            renderChecklist();
+            showToast(currentLang === 'ms' ? 'Tugasan baharu ditambah.' : 'New task added.');
+        }
+
+        function openSpeakerModal(speakerId) {
+            const sp = speakersData.find(item => item.id === speakerId);
+            if (!sp) return;
+
+            const modal = document.getElementById('speakerModal');
+            document.getElementById('modalAvatar').textContent = getInitials(sp.name);
+            document.getElementById('modalRoleTag').textContent = currentLang === 'ms' ? sp.domainLabelMs : sp.domainLabelEn;
+            document.getElementById('modalSpeakerName').textContent = sp.name;
+            document.getElementById('modalSpeakerTitle').textContent = sp.title;
+            document.getElementById('modalSpeakerBio').textContent = sp.bio;
+
+            // Padankan sesi berdasarkan nama ringkas
+            const lastNameToken = sp.name.split(' ').filter(w => w.length > 3).pop() || sp.name;
+            const matchedSessions = scheduleData.filter(s => s.speaker.toLowerCase().includes(lastNameToken.toLowerCase()));
+            const sessionsEl = document.getElementById('modalSpeakerSessions');
+
+            if (matchedSessions.length > 0) {
+                sessionsEl.innerHTML = matchedSessions.map(s => {
+                    const dayLbl = currentLang === 'ms' ? s.dayLabelMs : s.dayLabelEn;
+                    return `
+                        <div class="p-3 rounded-xl bg-royal-ivory border border-slate-200/80 text-xs">
+                            <div class="font-bold text-royal-navy">${s.title}</div>
+                            <div class="text-slate-500 mt-0.5">${dayLbl} • ${s.time} • 📍 ${s.venue}</div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                sessionsEl.innerHTML = `<p class="text-xs text-slate-500">${currentLang === 'ms' ? 'Tetamu kehormat / rujukan khas sepanjang siri program OCIS.' : 'Special guest / key reference across the OCIS programme series.'}</p>`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeSpeakerModal(event) {
+            if (event && event.target && event.target.id !== 'speakerModal') return;
+            document.getElementById('speakerModal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 6. PANGKALAN DATA JADUAL 16 HARI (23 NOV – 8 DIS 2026)
+        // =========================================================================
+        const scheduleData = [
+            // HARI 1: ISNIN 23 NOV 2026
+            { id: 's1', dateKey: '2026-11-23', dayLabelMs: 'Isnin, 23 November 2026 (Hari 1)', dayLabelEn: 'Monday, 23 November 2026 (Day 1)', time: '09:30', title: 'Introduction to the Leadership Programme', speaker: 'Professor Shahid Jameel (Sultan Qaboos Fellow, OCIS; Programme Coordinator)', track: 'Plenary', venue: 'Lower Hall' },
+            { id: 's2', dateKey: '2026-11-23', dayLabelMs: 'Isnin, 23 November 2026 (Hari 1)', dayLabelEn: 'Monday, 23 November 2026 (Day 1)', time: '10:00', title: 'What does it mean to lead? Leadership, Authority & Public Good', speaker: 'Tan Sri Abdul Wahid Omar (Formerly Minister of Economic Planning; Chairman of PNB; CEO of Maybank)', track: 'Plenary', venue: 'Lower Hall', noteId: 'note-wahid' },
+            { id: 's3', dateKey: '2026-11-23', dayLabelMs: 'Isnin, 23 November 2026 (Hari 1)', dayLabelEn: 'Monday, 23 November 2026 (Day 1)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's4', dateKey: '2026-11-23', dayLabelMs: 'Isnin, 23 November 2026 (Hari 1)', dayLabelEn: 'Monday, 23 November 2026 (Day 1)', time: '14:00', title: 'The Idea of a Collegiate University (Peripatetic Lecture)', speaker: "Dato' Dr Afifi Al-Akiti (Kuwait Fellow in Islamic Studies, OCIS; Fellow, Worcester College)", track: 'Visit', venue: 'Worcester College' },
+            { id: 's5', dateKey: '2026-11-23', dayLabelMs: 'Isnin, 23 November 2026 (Hari 1)', dayLabelEn: 'Monday, 23 November 2026 (Day 1)', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 2: SELASA 24 NOV 2026
+            { id: 's6', dateKey: '2026-11-24', dayLabelMs: 'Selasa, 24 November 2026 (Hari 2)', dayLabelEn: 'Tuesday, 24 November 2026 (Day 2)', time: '09:30', title: 'Self-Awareness, Values & Emotional Intelligence (Workshop: Part 1)', speaker: 'Dr Simon Kay (Kay Coaching and Consulting; Formerly Wellcome Trust UK)', track: 'Plenary', venue: 'Lower Hall' },
+            { id: 's7', dateKey: '2026-11-24', dayLabelMs: 'Selasa, 24 November 2026 (Hari 2)', dayLabelEn: 'Tuesday, 24 November 2026 (Day 2)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's8', dateKey: '2026-11-24', dayLabelMs: 'Selasa, 24 November 2026 (Hari 2)', dayLabelEn: 'Tuesday, 24 November 2026 (Day 2)', time: '14:00', title: 'Self-Awareness, Values & Emotional Intelligence (Workshop: Part 2)', speaker: 'Dr Simon Kay (Kay Coaching and Consulting)', track: 'Plenary', venue: 'Lower Hall', noteMs: 'Setiap peserta layak menempah sesi coaching peribadi dengan Dr Simon Kay sebelum 21 Disember.', noteEn: 'Each participant is entitled to book an individual private coaching session with Dr Simon Kay by 21 December.' },
+            { id: 's9', dateKey: '2026-11-24', dayLabelMs: 'Selasa, 24 November 2026 (Hari 2)', dayLabelEn: 'Tuesday, 24 November 2026 (Day 2)', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 3: RABU 25 NOV 2026
+            { id: 's10', dateKey: '2026-11-25', dayLabelMs: 'Rabu, 25 November 2026 (Hari 3)', dayLabelEn: 'Wednesday, 25 November 2026 (Day 3)', time: '09:30', title: 'Governance, Ethics & Institutional Trust', speaker: 'Dr Basil Mustafa (Senior Associate Member, OCIS)', track: 'Plenary', venue: 'Lower Hall', noteId: 'note-basil' },
+            { id: 's11', dateKey: '2026-11-25', dayLabelMs: 'Rabu, 25 November 2026 (Hari 3)', dayLabelEn: 'Wednesday, 25 November 2026 (Day 3)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's12', dateKey: '2026-11-25', dayLabelMs: 'Rabu, 25 November 2026 (Hari 3)', dayLabelEn: 'Wednesday, 25 November 2026 (Day 3)', time: '16:30', title: 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World', speaker: 'Dr Steven Monroe (National University of Singapore)', track: 'Plenary', venue: 'Jerusalem Room', noteId: 'note-monroe' },
+            { id: 's13', dateKey: '2026-11-25', dayLabelMs: 'Rabu, 25 November 2026 (Hari 3)', dayLabelEn: 'Wednesday, 25 November 2026 (Day 3)', time: '19:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 4: KHAMIS 26 NOV 2026
+            { id: 's14', dateKey: '2026-11-26', dayLabelMs: 'Khamis, 26 November 2026 (Hari 4)', dayLabelEn: 'Thursday, 26 November 2026 (Day 4)', time: '09:30', title: 'People, Communication & Collaboration', speaker: 'Dr Basil Mustafa (Senior Associate Member, OCIS)', track: 'Plenary', venue: 'Lower Hall', noteId: 'note-basil' },
+            { id: 's15', dateKey: '2026-11-26', dayLabelMs: 'Khamis, 26 November 2026 (Hari 4)', dayLabelEn: 'Thursday, 26 November 2026 (Day 4)', time: '11:30', title: 'Leading with Values, Navigating a Fragmenting World', speaker: 'Ms Sarah Joseph OBE (Broadcaster, Writer & Founder of EMEL)', track: 'Plenary', venue: 'Lower Hall' },
+            { id: 's16', dateKey: '2026-11-26', dayLabelMs: 'Khamis, 26 November 2026 (Hari 4)', dayLabelEn: 'Thursday, 26 November 2026 (Day 4)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's17', dateKey: '2026-11-26', dayLabelMs: 'Khamis, 26 November 2026 (Hari 4)', dayLabelEn: 'Thursday, 26 November 2026 (Day 4)', time: '14:30', title: 'The Stewardship of Cultural Heritage in a Changing World', speaker: 'Dr Veronika Poier (Fellow in History of Islamic Art, OCIS)', track: 'Visit', venue: 'Ashmolean Museum' },
+            { id: 's18', dateKey: '2026-11-26', dayLabelMs: 'Khamis, 26 November 2026 (Hari 4)', dayLabelEn: 'Thursday, 26 November 2026 (Day 4)', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 5: JUMAAT 27 NOV 2026
+            { id: 's19', dateKey: '2026-11-27', dayLabelMs: 'Jumaat, 27 November 2026 (Hari 5)', dayLabelEn: 'Friday, 27 November 2026 (Day 5)', time: '09:30', title: 'Cyber Hygiene and Cybersecurity (Workshop)', speaker: 'Ms Samrah Khan (CFC / Panchariya Cyber Security) & Mr Varun Pathak (CTO, Techniki IT Solutions)', track: 'Plenary', venue: 'Lower Hall', noteMs: 'Sila ambil perhatian: setiap peserta memerlukan komputer riba (laptop) atau tablet.', noteEn: 'Please note: each participant will require a laptop or tablet.' },
+            { id: 's20', dateKey: '2026-11-27', dayLabelMs: 'Jumaat, 27 November 2026 (Hari 5)', dayLabelEn: 'Friday, 27 November 2026 (Day 5)', time: '12:30', title: "Lunch and Jumu'ah prayers", speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's21', dateKey: '2026-11-27', dayLabelMs: 'Jumaat, 27 November 2026 (Hari 5)', dayLabelEn: 'Friday, 27 November 2026 (Day 5)', time: '15:00', title: 'Leadership, Authority and Institutional Governance', speaker: 'Mr Sohail Hanif (CEO, National Zakat Foundation UK)', track: 'Plenary', venue: 'Lower Hall' },
+            { id: 's22', dateKey: '2026-11-27', dayLabelMs: 'Jumaat, 27 November 2026 (Hari 5)', dayLabelEn: 'Friday, 27 November 2026 (Day 5)', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 6: SABTU 28 NOV 2026
+            { id: 's23', dateKey: '2026-11-28', dayLabelMs: 'Sabtu, 28 November 2026 (Hari 6)', dayLabelEn: 'Saturday, 28 November 2026 (Day 6)', time: '08:30 – 19:00', title: 'The Role of Parliament (Westminster) & Faith in a Multi-Cultural Setting', speaker: "Professor Shahid Jameel (OCIS) — Westminster & Islamic Cultural Centre, Regent's Park", track: 'Visit', venue: 'London (Westminster & Regent\'s Park)' },
+            { id: 's24', dateKey: '2026-11-28', dayLabelMs: 'Sabtu, 28 November 2026 (Hari 6)', dayLabelEn: 'Saturday, 28 November 2026 (Day 6)', time: '20:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 7: AHAD 29 NOV 2026
+            { id: 's25', dateKey: '2026-11-29', dayLabelMs: 'Ahad, 29 November 2026 (Hari 7)', dayLabelEn: 'Sunday, 29 November 2026 (Day 7)', time: '10:00', title: 'Breakfast at the Centre & Free Day in Oxford', speaker: 'Self-Managed', track: 'Hospitality', venue: 'Oxford', noteMs: 'Hari bebas: peserta menguruskan sendiri makan tengah hari dan makan malam.', noteEn: 'Free day: participants make their own arrangements for lunch and dinner.' },
+
+            // HARI 8: ISNIN 30 NOV 2026
+            { id: 's26', dateKey: '2026-11-30', dayLabelMs: 'Isnin, 30 November 2026 (Hari 8)', dayLabelEn: 'Monday, 30 November 2026 (Day 8)', time: '09:30', title: 'Leading Reform, Innovation and AI', speaker: 'Dr Mazhar Bari (Senior Partner, CognoVation; Formerly Siemens Saudi Arabia)', track: 'Track A', venue: 'Bukhara Room', noteId: 'note-kejora' },
+            { id: 's27', dateKey: '2026-11-30', dayLabelMs: 'Isnin, 30 November 2026 (Hari 8)', dayLabelEn: 'Monday, 30 November 2026 (Day 8)', time: '09:30', title: 'Islamic Ethics and Decision-Making', speaker: 'Mr Iqbal Khan (CEO, Fajr Capital; Founding CEO, HSBC Amanah)', track: 'Track B', venue: 'Damascus Room' },
+            { id: 's28', dateKey: '2026-11-30', dayLabelMs: 'Isnin, 30 November 2026 (Hari 8)', dayLabelEn: 'Monday, 30 November 2026 (Day 8)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's29', dateKey: '2026-11-30', dayLabelMs: 'Isnin, 30 November 2026 (Hari 8)', dayLabelEn: 'Monday, 30 November 2026 (Day 8)', time: '14:00', title: 'Industrialization and the Local Economy', speaker: "BMW's MINI Car Factory Site Visit", track: 'Visit', venue: "BMW's MINI Car Factory, Oxford" },
+            { id: 's30', dateKey: '2026-11-30', dayLabelMs: 'Isnin, 30 November 2026 (Hari 8)', dayLabelEn: 'Monday, 30 November 2026 (Day 8)', time: '17:30', title: 'Dinner at Worcester College, Oxford', speaker: 'Worcester College', track: 'Hospitality', venue: 'Worcester College' },
+
+            // HARI 9: SELASA 1 DIS 2026
+            { id: 's31', dateKey: '2026-12-01', dayLabelMs: 'Selasa, 1 Disember 2026 (Hari 9)', dayLabelEn: 'Tuesday, 1 December 2026 (Day 9)', time: '08:30 – 18:45', title: 'The Judiciary (Supreme Court UK) & The City as Financial Capital (City Hall)', speaker: 'Professor Shahid Jameel (OCIS) & Mr Kawsar Zaman (Alderman of the City of London)', track: 'Visit', venue: 'London (Supreme Court & City Hall)' },
+            { id: 's32', dateKey: '2026-12-01', dayLabelMs: 'Selasa, 1 Disember 2026 (Hari 9)', dayLabelEn: 'Tuesday, 1 December 2026 (Day 9)', time: '19:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 10: RABU 2 DIS 2026
+            { id: 's33', dateKey: '2026-12-02', dayLabelMs: 'Rabu, 2 Disember 2026 (Hari 10)', dayLabelEn: 'Wednesday, 2 December 2026 (Day 10)', time: '09:30', title: 'Leading with Sustainability: Systems Thinking for Leaders', speaker: 'Dr Abrar Chaudhury (Saïd Business School & Green Templeton College, Oxford)', track: 'Plenary', venue: 'Damascus Room' },
+            { id: 's34', dateKey: '2026-12-02', dayLabelMs: 'Rabu, 2 Disember 2026 (Hari 10)', dayLabelEn: 'Wednesday, 2 December 2026 (Day 10)', time: '11:15', title: 'Housing, Health, and Social Care', speaker: 'Mr Irfan Suleman (UK Civil Servant; Founder & CEO, Muslims in Public Policy)', track: 'Track A', venue: 'Bukhara Room' },
+            { id: 's35', dateKey: '2026-12-02', dayLabelMs: 'Rabu, 2 Disember 2026 (Hari 10)', dayLabelEn: 'Wednesday, 2 December 2026 (Day 10)', time: '11:15', title: 'Religious Institutions, Waqf, and Social Finance: Designing for Impact', speaker: 'Professor Mohammad Meki (Sultan Hassanal Bolkiah Fellow in Islamic Finance, OCIS)', track: 'Track B', venue: 'Damascus Room' },
+            { id: 's36', dateKey: '2026-12-02', dayLabelMs: 'Rabu, 2 Disember 2026 (Hari 10)', dayLabelEn: 'Wednesday, 2 December 2026 (Day 10)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's37', dateKey: '2026-12-02', dayLabelMs: 'Rabu, 2 Disember 2026 (Hari 10)', dayLabelEn: 'Wednesday, 2 December 2026 (Day 10)', time: '16:30', title: 'A New International Humanitarian Order: Dignity for All', speaker: 'HRH Prince Hassan bin Talal (Nelson Mandela Fellow, OCIS)', track: 'Plenary', venue: 'Malaysia Auditorium' },
+            { id: 's38', dateKey: '2026-12-02', dayLabelMs: 'Rabu, 2 Disember 2026 (Hari 10)', dayLabelEn: 'Wednesday, 2 December 2026 (Day 10)', time: '19:00', title: 'Dinner', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 11: KHAMIS 3 DIS 2026
+            { id: 's39', dateKey: '2026-12-03', dayLabelMs: 'Khamis, 3 Disember 2026 (Hari 11)', dayLabelEn: 'Thursday, 3 December 2026 (Day 11)', time: '09:30', title: 'Economic Development and Finance', speaker: 'Professor Adeel Malik (Globe Fellow, OCIS; Lady Margaret Hall, Oxford)', track: 'Plenary', venue: 'Damascus Room' },
+            { id: 's40', dateKey: '2026-12-03', dayLabelMs: 'Khamis, 3 Disember 2026 (Hari 11)', dayLabelEn: 'Thursday, 3 December 2026 (Day 11)', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's41', dateKey: '2026-12-03', dayLabelMs: 'Khamis, 3 Disember 2026 (Hari 11)', dayLabelEn: 'Thursday, 3 December 2026 (Day 11)', time: '14:30', title: 'Public Health as a Government Leadership Problem', speaker: 'Professor Shahid Jameel (Sultan Qaboos Fellow, OCIS)', track: 'Track A', venue: 'Bukhara Room' },
+            { id: 's42', dateKey: '2026-12-03', dayLabelMs: 'Khamis, 3 Disember 2026 (Hari 11)', dayLabelEn: 'Thursday, 3 December 2026 (Day 11)', time: '14:30', title: 'Religious Leadership and Crisis Management', speaker: 'Imam Ibrahim Amin (Abul Hasan Ali Nadwi Fellow and Imam, OCIS)', track: 'Track B', venue: 'Damascus Room', noteId: 'note-religious' },
+            { id: 's43', dateKey: '2026-12-03', dayLabelMs: 'Khamis, 3 Disember 2026 (Hari 11)', dayLabelEn: 'Thursday, 3 December 2026 (Day 11)', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 12: JUMAAT 4 DIS 2026
+            { id: 's44', dateKey: '2026-12-04', dayLabelMs: 'Jumaat, 4 Disember 2026 (Hari 12)', dayLabelEn: 'Friday, 4 December 2026 (Day 12)', time: '09:30', title: 'Crisis and Communications in Government & From Strategy to Policy', speaker: 'Mr Fabian Hartwell (FCDO) & Ms Hajarah Chaudhry (MHCLG)', track: 'Track A', venue: 'Bukhara Room' },
+            { id: 's45', dateKey: '2026-12-04', dayLabelMs: 'Jumaat, 4 Disember 2026 (Hari 12)', dayLabelEn: 'Friday, 4 December 2026 (Day 12)', time: '09:30', title: 'Challenges in Religious Leadership', speaker: "Dato' Dr Afifi Al-Akiti (Kuwait Fellow in Islamic Studies, OCIS)", track: 'Track B', venue: 'Damascus Room', noteId: 'note-religious' },
+            { id: 's46', dateKey: '2026-12-04', dayLabelMs: 'Jumaat, 4 Disember 2026 (Hari 12)', dayLabelEn: 'Friday, 4 December 2026 (Day 12)', time: '12:30', title: "Lunch and Jumu'ah prayers", speaker: 'OCIS Facilities', track: 'Hospitality', venue: 'OCIS Dining & Mosque' },
+            { id: 's47', dateKey: '2026-12-04', dayLabelMs: 'Jumaat, 4 Disember 2026 (Hari 12)', dayLabelEn: 'Friday, 4 December 2026 (Day 12)', time: '14:30', title: 'Designing a Social Impact Initiative or Waqf for Johor', speaker: 'Dr Abdulkader Thomas (Sultan Nazrin Shah Fellow for Islamic Capital Markets, OCIS)', track: 'Plenary', venue: 'Damascus Room', noteMs: 'Peserta menguruskan sendiri makan malam selepas sesi ini.', noteEn: 'Participants make their own arrangements for dinner following this session.' },
+
+            // HARI 13: SABTU 5 DIS 2026
+            { id: 's48', dateKey: '2026-12-05', dayLabelMs: 'Sabtu, 5 Disember 2026 (Hari 13)', dayLabelEn: 'Saturday, 5 December 2026 (Day 13)', time: '09:30 – 18:00', title: "In Shakespeare's Footsteps: Cultural and Theatrical Heritage", speaker: 'Dr Maria Shmygol (Joint Chair, British Shakespeare Association; OCIS)', track: 'Visit', venue: 'Stratford-Upon-Avon (RSC Theatre)' },
+            { id: 's49', dateKey: '2026-12-05', dayLabelMs: 'Sabtu, 5 Disember 2026 (Hari 13)', dayLabelEn: 'Saturday, 5 December 2026 (Day 13)', time: '19:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 14: AHAD 6 DIS 2026
+            { id: 's50', dateKey: '2026-12-06', dayLabelMs: 'Ahad, 6 Disember 2026 (Hari 14)', dayLabelEn: 'Sunday, 6 December 2026 (Day 14)', time: '07:00 – 08:00', title: 'Breakfast at the Centre', speaker: 'OCIS Dining Hall', track: 'Hospitality', venue: 'Dining Hall' },
+            { id: 's51', dateKey: '2026-12-06', dayLabelMs: 'Ahad, 6 Disember 2026 (Hari 14)', dayLabelEn: 'Sunday, 6 December 2026 (Day 14)', time: 'Daytime', title: 'Meeting with Johor Student Organisation United Kingdom (JSOUK)', speaker: 'Johor Delegation & JSOUK Leaders', track: 'Visit', venue: 'London' },
+
+            // HARI 15: ISNIN 7 DIS 2026
+            { id: 's52', dateKey: '2026-12-07', dayLabelMs: 'Isnin, 7 Disember 2026 (Hari 15)', dayLabelEn: 'Monday, 7 December 2026 (Day 15)', time: 'Morning', title: 'Return to Oxford & Lunch / Zuhr Prayers (12:30)', speaker: 'Programme Secretariat', track: 'Hospitality', venue: 'Oxford / OCIS' },
+            { id: 's53', dateKey: '2026-12-07', dayLabelMs: 'Isnin, 7 Disember 2026 (Hari 15)', dayLabelEn: 'Monday, 7 December 2026 (Day 15)', time: '14:30', title: 'Module: Final Assignment (Session 1: Cross-Track Learning & Session 2: Leadership Challenges)', speaker: 'Professor Shahid Jameel (OCIS) — 3 Civil Servants & 2 Religious Officers Presentations', track: 'Plenary', venue: 'Damascus Room', noteId: 'note-kejora' },
+            { id: 's54', dateKey: '2026-12-07', dayLabelMs: 'Isnin, 7 Disember 2026 (Hari 15)', dayLabelEn: 'Monday, 7 December 2026 (Day 15)', time: '18:30', title: "Dinner with HE Dato' Mohammed Ridha bin Dato' Abd Kadir (State Secretary of Johor)", speaker: "HE Dato' Mohammed Ridha bin Dato' Abd Kadir", track: 'Hospitality', venue: 'Dining Hall' },
+
+            // HARI 16: SELASA 8 DIS 2026
+            { id: 's55', dateKey: '2026-12-08', dayLabelMs: 'Selasa, 8 Disember 2026 (Hari 16)', dayLabelEn: 'Tuesday, 8 December 2026 (Day 16)', time: '09:30 – 11:30', title: 'Module: Johor Leadership Action Plan', speaker: 'Professor Shahid Jameel (OCIS)', track: 'Plenary', venue: 'Damascus Room', noteId: 'note-kejora' },
+            { id: 's56', dateKey: '2026-12-08', dayLabelMs: 'Selasa, 8 Disember 2026 (Hari 16)', dayLabelEn: 'Tuesday, 8 December 2026 (Day 16)', time: '12:30 – 13:30+', title: 'Closing Ceremony presided over by Her Majesty Raja Zarith Sofiah, Queen of Malaysia & Royal Luncheon', speaker: 'Her Majesty Raja Zarith Sofiah & Dr Farhan Nizami (Director of OCIS)', track: 'Plenary', venue: 'Lower Hall & Dining Hall' }
+        ];
+
+        // =========================================================================
+        // 7. PANGKALAN DATA 27 TOKOH PENCERAMAH & TETAMU KEHORMAT
+        // =========================================================================
+        const speakersData = [
+            { id: 'sp-raja', name: 'Her Majesty Raja Zarith Sofiah', title: 'Queen of Malaysia • Royal Patron', domain: 'Royal', domainLabelMs: 'Tetamu Diraja', domainLabelEn: 'Royal Patron', bio: 'Her Majesty Raja Zarith Sofiah, Queen of Malaysia and Royal Patron of Yayasan Raja Zarith Sofiah Negeri Johor, presides over the Closing Ceremony of the Executive Leadership Programme at the Oxford Centre for Islamic Studies on 8 December 2026.' },
+            { id: 'sp-hassan', name: 'HRH Prince Hassan bin Talal', title: 'Nelson Mandela Fellow, Oxford Centre for Islamic Studies', domain: 'Royal', domainLabelMs: 'Tetamu Diraja', domainLabelEn: 'Royal Fellow', bio: 'His Royal Highness Prince Hassan bin Talal is the Nelson Mandela Fellow at the Oxford Centre for Islamic Studies, delivering the special lecture "A New International Humanitarian Order: Dignity for All" in the Malaysia Auditorium.' },
+            { id: 'sp-farhan', name: 'Dr Farhan Nizami', title: 'Director of the Oxford Centre for Islamic Studies', domain: 'Leadership', domainLabelMs: 'Kepimpinan OCIS', domainLabelEn: 'OCIS Leadership', bio: 'Dr Farhan Nizami is the Founder and Director of the Oxford Centre for Islamic Studies (OCIS) and host of the Luncheon in honour of Her Majesty Raja Zarith Sofiah on 8 December 2026.' },
+            { id: 'sp-ridha', name: "HE Dato' Mohammed Ridha bin Dato' Abd Kadir", title: 'State Secretary of Johor', domain: 'Governance', domainLabelMs: 'Kepimpinan Kerajaan Johor', domainLabelEn: 'Johor State Leadership', bio: "His Excellency Dato' Mohammed Ridha bin Dato' Abd Kadir serves as the State Secretary of Johor (Setiausaha Kerajaan Negeri Johor) and joins participants for the formal dinner on 7 December 2026." },
+            { id: 'sp-wahid', name: 'Tan Sri Abdul Wahid bin Omar', title: 'Visiting Fellow, OCIS; Former Chairman of Bursa Malaysia & CEO of Maybank', domain: 'Finance', domainLabelMs: 'Kewangan & Korporat', domainLabelEn: 'Finance & Corporate', bio: 'Tan Sri Abdul Wahid bin Omar has served as Chairman of Bursa Malaysia, Chairman of UKM, President & CEO of Maybank, Senator and Minister in the Prime Minister’s Department in charge of Economic Planning, and Group Chairman of PNB. He managed the turnaround and restructuring of UEM Group, Telekom Malaysia, and Maybank. He hails from Johor.' },
+            { id: 'sp-afifi', name: "Dato' Dr Afifi Al-Akiti", title: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow, Worcester College', domain: 'Islamic', domainLabelMs: 'Pengajian Islam', domainLabelEn: 'Islamic Studies', bio: "Dato' Dr Afifi Al-Akiti is the Kuwait Fellow in Islamic Studies at OCIS, Islamic Centre Lecturer at the Faculty of Theology, University of Oxford, and College Lecturer in World Religions at Worcester College. He is joint editor of the Journal of Islamic Studies (OUP) specializing in Islamic theology, philosophy, and science." },
+            { id: 'sp-simon', name: 'Dr Simon Kay', title: 'Founder, Kay Coaching and Consulting; Former Head of International Operations, Wellcome Trust UK', domain: 'Leadership', domainLabelMs: 'Kepimpinan & Coaching', domainLabelEn: 'Leadership & Coaching', bio: 'Dr Simon Kay led Wellcome Trust UK’s international funding operations across South East Asia, India, and Africa for nine years. Holding a PhD in Immunology and MSc in Coaching and Behavioural Change, he is an ICF Professional Certified Coach with over 1,300 hours of coaching experience and 26 years with the British Council.' },
+            { id: 'sp-basil', name: 'Dr Basil Mustafa', title: 'Senior Associate Member, Oxford Centre for Islamic Studies', domain: 'Leadership', domainLabelMs: 'Kepimpinan & Etika', domainLabelEn: 'Leadership & Ethics', bio: 'Dr Basil Mustafa is a former Fellow and current Senior Associate Member of OCIS. With a focus on e-learning and executive training, he has taught at the University of Oxford, contributed to leadership programmes at Saïd Business School, and served as lead coach for corporate and public trainings globally.' },
+            { id: 'sp-monroe', name: 'Dr Steve L. Monroe', title: 'Assistant Professor of Political Science, National University of Singapore', domain: 'Governance', domainLabelMs: 'Dasar & Ekonomi Politik', domainLabelEn: 'Policy & Political Economy', bio: 'Dr Steve L. Monroe (PhD, Princeton University) is Assistant Professor of Political Science at NUS and author of "Mirages of Reform: The Politics of Elite Protectionism in the Arab World" (Cornell University Press, 2025, Foreign Affairs Best Books).' },
+            { id: 'sp-sarah', name: 'Ms Sarah Joseph OBE', title: 'Writer, Broadcaster & Founder of EMEL', domain: 'Leadership', domainLabelMs: 'Nilai & Komunikasi', domainLabelEn: 'Values & Media', bio: 'Ms Sarah Joseph OBE is a renowned writer, broadcaster, and entrepreneur who founded EMEL in 2003. Awarded an OBE in 2004 for services to interfaith dialogue and women’s rights, she has addressed global audiences from Westminster Abbey to the Khazanah Megatrends Forum.' },
+            { id: 'sp-veronika', name: 'Dr Veronika Poier', title: 'Fellow in the History of Islamic Art & Material Culture, OCIS', domain: 'Culture', domainLabelMs: 'Warisan & Budaya', domainLabelEn: 'Cultural Heritage', bio: 'Dr Veronika Poier (PhD, Harvard University) is Fellow at OCIS and Associate Curator at the History of Science Museum, Oxford. She previously taught at Harvard, Sciences Po, and Vienna University, and worked with UNESCO on heritage preservation in Syria and Iraq.' },
+            { id: 'sp-samrah', name: 'Ms Samrah Khan', title: 'Cyber Security Analyst, CFC; Non-Executive Director, Panchariya Cyber Security', domain: 'Tech', domainLabelMs: 'Teknologi & Siber', domainLabelEn: 'Tech & Cybersecurity', bio: 'Ms Samrah Khan specializes in Threat Intelligence and Managed Detection and Response at CFC and Solis. As Non-Executive Director at Panchariya Cyber Security, she bridges the global cybersecurity divide and champions Women in Tech initiatives.' },
+            { id: 'sp-varun', name: 'Mr Varun Pathak', title: 'CTO, Techniki IT Solutions', domain: 'Tech', domainLabelMs: 'Teknologi & Siber', domainLabelEn: 'Tech & Cybersecurity', bio: 'Mr Varun Pathak is a cybersecurity consultant, incident response specialist, and global trainer with over a decade of experience, having delivered more than 800 training sessions to over 100,000 professionals across government, finance, and critical infrastructure.' },
+            { id: 'sp-sohail', name: 'Dr Sohail Hanif', title: 'CEO, National Zakat Foundation UK', domain: 'Islamic', domainLabelMs: 'Tadbir Urus Islam', domainLabelEn: 'Islamic Governance', bio: 'Dr Sohail Hanif (PhD, University of Oxford — winner of the 2019 BRAIS prize) is CEO of the National Zakat Foundation UK and previously lectured at Cambridge Muslim College and Qasid Arabic Institute in Amman.' },
+            { id: 'sp-mazhar', name: 'Dr Mazhar Ali Bari', title: 'Senior Partner, CognoVation (Riyadh); Former SVP, Siemens Saudi Arabia', domain: 'Tech', domainLabelMs: 'AI & Inovasi', domainLabelEn: 'AI & Innovation', bio: 'Dr Mazhar Ali Bari is a Cambridge-trained physicist and deeptech/cleantech expert with over 20 years of leadership experience in operational efficiency, strategy, and techno-economic innovation across Saudi Arabia and global markets.' },
+            { id: 'sp-iqbal', name: 'Mr Iqbal Ahmad Khan', title: 'CEO, Fajr Capital; Founding CEO, HSBC Amanah', domain: 'Finance', domainLabelMs: 'Kewangan Islam', domainLabelEn: 'Islamic Finance', bio: 'Mr Iqbal Ahmad Khan is CEO of Fajr Capital and board member of Aster Healthcare, Cravia Group, and MENA Infrastructure. As Founding CEO of HSBC Amanah, he built a flagship global Islamic financial business and advised governments across Malaysia, Brunei, UAE, and the UK.' },
+            { id: 'sp-kawsar', name: 'Mr Kawsar Zaman', title: 'Alderman of the City of London; Barrister', domain: 'Governance', domainLabelMs: 'Perundangan & Kewangan', domainLabelEn: 'Law & City Finance', bio: 'Mr Kawsar Zaman is an Alderman of the City of London and an experienced barrister in Employment, Regulatory, and Public Law. A first-class LSE graduate, OCIS BCL Scholar at Oxford, and Fulbright Scholar at Harvard Law School, he also held a Prime Minister’s Global Fellowship.' },
+            { id: 'sp-abrar', name: 'Dr Abrar Chaudhury', title: 'Senior Research Fellow, Saïd Business School & Green Templeton College, Oxford', domain: 'Governance', domainLabelMs: 'Kelestarian & Sistem', domainLabelEn: 'Sustainability & Systems', bio: 'Dr Abrar Chaudhury co-leads the Sustainability and Systems Transformation Learning Lab at Oxford’s Skoll Centre and advises the UNDP on blended finance for climate resilience across emerging economies.' },
+            { id: 'sp-irfan', name: 'Mr Irfan Suleman', title: 'UK Civil Servant (MHCLG); Founder & CEO, Muslims in Public Policy', domain: 'Governance', domainLabelMs: 'Dasar Awam UK', domainLabelEn: 'UK Public Policy', bio: 'Mr Irfan Suleman oversees Housing Support funding and governance at the UK Ministry of Housing, Communities and Local Government (MHCLG) and previously shaped the National Planning Policy Framework (NPPF).' },
+            { id: 'sp-meki', name: 'Professor Muhammad Meki', title: 'Sultan Hassanal Bolkiah Fellow in Islamic Finance, OCIS; Associate Professor, Oxford', domain: 'Finance', domainLabelMs: 'Kewangan Sosial & Waqf', domainLabelEn: 'Social Finance & Waqf', bio: 'Professor Muhammad Meki researches equity-like (musharakah) microfinance contracts, is affiliated with J-PAL, and previously worked in financial markets at Bank of America and Deutsche Bank.' },
+            { id: 'sp-adeel', name: 'Professor Adeel Malik', title: 'Globe Fellow, OCIS; Senior Research Fellow, Lady Margaret Hall, Oxford', domain: 'Finance', domainLabelMs: 'Ekonomi Pembangunan', domainLabelEn: 'Development Economics', bio: 'Professor Adeel Malik is Islamic Centre Lecturer in the Economies of Muslim Societies at the Oxford Department of International Development, specializing in political economy and institutional development.' },
+            { id: 'sp-shahid', name: 'Professor Shahid Jameel', title: 'Programme Coordinator & Sultan Qaboos bin Said Fellow, OCIS', domain: 'Leadership', domainLabelMs: 'Penyelaras Program', domainLabelEn: 'Programme Coordinator', bio: 'Professor Shahid Jameel leads the Science, Technology and Environment in Muslim Societies project at OCIS and is Research Fellow at Green Templeton College, Oxford. Named among Apolitical’s 100 Most Influential Academics in Government, he brings over 40 years of research and executive leadership.' },
+            { id: 'sp-ibrahim', name: 'Maulana Ibrahim Mohammad Amin', title: 'Abul Hasan Ali Nadwi Fellow and Imam, OCIS', domain: 'Islamic', domainLabelMs: 'Kepimpinan Agama', domainLabelEn: 'Religious Leadership', bio: 'Maulana Ibrahim Mohammad Amin is Fellow and Imam at OCIS and a Muslim chaplain to students of the University of Oxford, trained in Qur’anic sciences in Kuwait, India, and Darul Uloom Bury, UK.' },
+            { id: 'sp-fabian', name: 'Mr Fabian Hartwell', title: 'Team Leader, Geopolitics Directorate, Foreign, Commonwealth & Development Office (FCDO)', domain: 'Governance', domainLabelMs: 'Diplomasi & Krisis', domainLabelEn: 'Diplomacy & Crisis', bio: 'Mr Fabian Hartwell leads geopolitical strategy at the UK FCDO, having previously served as Regional Trade and Development Advisor for South and Southeast Asia and Private Secretary at DEFRA.' },
+            { id: 'sp-hajarah', name: 'Ms Hajarah Chaudhry', title: 'Strategy Lead, MHCLG; Co-Chair, MHCLG Muslim Network', domain: 'Governance', domainLabelMs: 'Strategi & Daya Tahan', domainLabelEn: 'Strategy & Resilience', bio: 'Ms Hajarah Chaudhry leads strategic resilience planning for the UK Fire and Rescue sector at MHCLG and previously served in the Cabinet Office’s resilience and contingencies arm (COBR Unit). She is an Oxford MSc alumna.' },
+            { id: 'sp-abdulkader', name: 'Dr Abdulkader Thomas', title: 'Sultan Nazrin Shah Fellow for Islamic Capital Markets, OCIS', domain: 'Finance', domainLabelMs: 'Pasaran Modal & Waqf', domainLabelEn: 'Capital Markets & Waqf', bio: 'Dr Abdulkader Thomas (University of Chicago & SOAS) specializes in Islamic finance from fiqh, legal, and public policy perspectives, advising regulatory developments in the US, UK, West Africa, and the Gulf.' },
+            { id: 'sp-maria', name: 'Dr Maria Shmygol', title: 'Joint Chair, British Shakespeare Association; Publications & Special Projects Manager, OCIS', domain: 'Culture', domainLabelMs: 'Kesusasteraan & Budaya', domainLabelEn: 'Literature & Culture', bio: 'Dr Maria Shmygol holds a PhD in English Literature, is general editor for the Malone Society, and leads cultural and special projects at OCIS including the Stratford-Upon-Avon Shakespeare heritage visit.' }
+        ];
+
+        // =========================================================================
+        // 8. FUNGSI PENAPISAN, PAPARAN JADUAL, PENCERAMAH, KPI & CARTA
+        // =========================================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-200 hover:bg-white/10';
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap bg-royal-amber text-royal-navy shadow-md font-semibold';
+            }
+        }
+
+        function showToast(message) {
             const toast = document.getElementById('toastNotification');
             const msgEl = document.getElementById('toastMessage');
-            msgEl.textContent = msg;
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
             toast.classList.remove('translate-y-24', 'opacity-0');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
+            setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 3000);
         }
 
-        function copyToClipboard(text, label) {
+        function copyToClipboard(text, successMsg) {
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
             document.body.appendChild(tempInput);
             tempInput.select();
             try {
                 document.execCommand('copy');
-                showToast(label || (currentLang === 'ms' ? 'Disalin ke papan keratan.' : 'Copied to clipboard.'));
+                showToast(successMsg || (currentLang === 'ms' ? 'Berjaya disalin!' : 'Copied!'));
             } catch (err) {
                 showToast(currentLang === 'ms' ? 'Gagal menyalin teks.' : 'Failed to copy text.');
             }
             document.body.removeChild(tempInput);
         }
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('bg-royal-amber', 'text-royal-navy', 'shadow-md', 'font-semibold');
-                btn.classList.add('text-slate-200', 'hover:bg-white/10');
-            });
-
-            const activeBtn = document.getElementById(`nav-${tabName}`);
-            activeBtn.classList.remove('text-slate-200', 'hover:bg-white/10');
-            activeBtn.classList.add('bg-royal-amber', 'text-royal-navy', 'shadow-md', 'font-semibold');
+        function getInitials(name) {
+            const clean = name.replace(/^(Her Majesty|HRH|Tan Sri|Dato'|Dr|Professor|Prof|Mr|Ms|Maulana|Imam|HE)\s+/gi, '');
+            const parts = clean.split(' ').filter(Boolean);
+            return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : clean.slice(0, 2).toUpperCase();
         }
 
-        // =========================================================================
-        // 6. KEMAS KINI KPI & CARTA ANALITIK
-        // =========================================================================
-        function updateKPIs() {
-            const total = scheduleData.length;
-            const doneCount = completedSessions.length;
-            const pct = Math.round((doneCount / total) * 100);
-
-            document.getElementById('kpiTotalSessions').textContent = currentLang === 'ms' ? `${total} Sesi` : `${total} Sessions`;
-            document.getElementById('kpiProgressPercent').textContent = `${pct}%`;
-            document.getElementById('kpiProgressCount').textContent = currentLang === 'ms'
-                ? `(${doneCount}/${total} sesi selesai)`
-                : `(${doneCount}/${total} sessions completed)`;
-            document.getElementById('kpiProgressBar').style.width = `${pct}%`;
-
-            const checkDone = checklistState.filter(i => i.done).length;
-            document.getElementById('checklistBadge').textContent = currentLang === 'ms'
-                ? `${checkDone} / ${checklistState.length} Selesai`
-                : `${checkDone} / ${checklistState.length} Completed`;
-        }
-
-        function initCharts() {
-            if (curriculumChartInstance) curriculumChartInstance.destroy();
-            if (dailyChartInstance) dailyChartInstance.destroy();
-
-            const counts = {
-                Plenary: scheduleData.filter(s => s.track === 'Plenary').length,
-                TrackA: scheduleData.filter(s => s.track === 'Track A').length,
-                TrackB: scheduleData.filter(s => s.track === 'Track B').length,
-                Excursion: scheduleData.filter(s => s.track === 'Excursion').length,
-                Hospitality: scheduleData.filter(s => s.track === 'Hospitality').length
-            };
-
-            const ctx1 = document.getElementById('curriculumChart').getContext('2d');
-            curriculumChartInstance = new Chart(ctx1, {
-                type: 'doughnut',
-                data: {
-                    labels: currentLang === 'ms' ? [
-                        'Plenar & Kepimpinan Teras',
-                        'Track A: Civil Service',
-                        'Track B: Religious Service',
-                        'Lawatan Lapangan & Budaya',
-                        'Protokol, Jamuan & Ibadah'
-                    ] : [
-                        'Plenary & Core Leadership',
-                        'Track A: Civil Service',
-                        'Track B: Religious Service',
-                        'Field & Cultural Excursions',
-                        'Protocol, Dining & Prayers'
-                    ],
-                    datasets: [{
-                        data: [counts.Plenary, counts.TrackA, counts.TrackB, counts.Excursion, counts.Hospitality],
-                        backgroundColor: ['#0B1D3A', '#2563EB', '#C8962E', '#0D9488', '#94A3B8'],
-                        borderWidth: 2,
-                        borderColor: '#FFFFFF'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '64%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                boxWidth: 10,
-                                font: { size: 11, family: 'Inter' },
-                                padding: 10
-                            }
-                        }
-                    }
-                }
-            });
-
-            const uniqueDatesRaw = [...new Set(scheduleData.map(s => s.date))];
-            const uniqueDatesDisplay = uniqueDatesRaw.map(d => {
-                const item = scheduleData.find(s => s.date === d);
-                return currentLang === 'ms' ? item.date : item.dateEn;
-            });
-            const dailyCounts = uniqueDatesRaw.map(d => scheduleData.filter(s => s.date === d).length);
-
-            const ctx2 = document.getElementById('dailyDensityChart').getContext('2d');
-            dailyChartInstance = new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: uniqueDatesDisplay,
-                    datasets: [{
-                        label: currentLang === 'ms' ? 'Bilangan Sesi / Aktiviti' : 'Number of Sessions / Activities',
-                        data: dailyCounts,
-                        backgroundColor: uniqueDatesRaw.map(d => (d === '30 Nov' || d === '2 Dis' || d === '3 Dis' || d === '4 Dis') ? '#C8962E' : '#0B1D3A'),
-                        borderRadius: 6,
-                        barPercentage: 0.65
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: { stepSize: 1, font: { size: 11 } },
-                            grid: { color: '#F1F5F9' }
-                        },
-                        x: {
-                            ticks: { font: { size: 10 } },
-                            grid: { display: false }
-                        }
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                afterLabel: function(context) {
-                                    const rawDate = uniqueDatesRaw[context.dataIndex];
-                                    if (['30 Nov', '2 Dis', '3 Dis', '4 Dis'].includes(rawDate)) {
-                                        return currentLang === 'ms'
-                                            ? 'Termasuk Sesi Selari Dwi-Trek (Track A & B)'
-                                            : 'Includes Dual-Track Parallel Sessions (Track A & B)';
-                                    }
-                                    return '';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        // =========================================================================
-        // 7. PAPARAN & PENAPIS JADUAL INTERAKTIF
-        // =========================================================================
         function populateFilters() {
-            // Penapis Tarikh
             const dateSelect = document.getElementById('dateFilter');
+            const trackSelect = document.getElementById('trackFilter');
+            const venueSelect = document.getElementById('venueFilter');
+            const domainSelect = document.getElementById('speakerDomainFilter');
+
             const prevDate = dateSelect.value || 'ALL';
-            dateSelect.innerHTML = `<option value="ALL">${currentLang === 'ms' ? 'Semua Tarikh (16 Hari)' : 'All Dates (16 Days)'}</option>`;
-            const seen = new Set();
-            scheduleData.forEach(item => {
-                if (!seen.has(item.date)) {
-                    seen.add(item.date);
-                    const opt = document.createElement('option');
-                    opt.value = item.date;
-                    opt.textContent = currentLang === 'ms'
-                        ? `${item.dayLabelMs} (${item.weekMs})`
-                        : `${item.dayLabelEn} (${item.weekEn})`;
-                    dateSelect.appendChild(opt);
-                }
-            });
+            const prevTrack = trackSelect.value || 'ALL';
+            const prevVenue = venueSelect.value || 'ALL';
+            const prevDomain = domainSelect.value || 'ALL';
+
+            // 1. Tarikh
+            const uniqueDates = [...new Set(scheduleData.map(s => s.dateKey))];
+            dateSelect.innerHTML = `<option value="ALL">${i18n[currentLang].allDatesOpt}</option>` +
+                uniqueDates.map(dk => {
+                    const item = scheduleData.find(s => s.dateKey === dk);
+                    const label = currentLang === 'ms' ? item.dayLabelMs : item.dayLabelEn;
+                    return `<option value="${dk}">${label}</option>`;
+                }).join('');
             dateSelect.value = prevDate;
 
-            // Penapis Trek
-            const trackSelect = document.getElementById('trackFilter');
-            const prevTrack = trackSelect.value || 'ALL';
+            // 2. Trek
             trackSelect.innerHTML = currentLang === 'ms' ? `
                 <option value="ALL">Semua Trek & Kategori</option>
-                <option value="Plenary">Plenar / Kepimpinan Umum</option>
-                <option value="Track A">Track A: Civil Service (Perkhidmatan Awam)</option>
-                <option value="Track B">Track B: Religious Service (Perkhidmatan Agama)</option>
-                <option value="Excursion">Lawatan Lapangan & Kebudayaan</option>
-                <option value="Hospitality">Protokol, Jamuan & Ibadah</option>
+                <option value="Plenary">Plenar & Bengkel Bersama</option>
+                <option value="Track A">Track A — Civil Service</option>
+                <option value="Track B">Track B — Religious Service</option>
+                <option value="Visit">Lawatan & Kebudayaan</option>
+                <option value="Hospitality">Sajian, Solat & Rehat</option>
             ` : `
                 <option value="ALL">All Tracks & Categories</option>
-                <option value="Plenary">Plenary / General Leadership</option>
-                <option value="Track A">Track A: Civil Service</option>
-                <option value="Track B">Track B: Religious Service</option>
-                <option value="Excursion">Field & Cultural Excursions</option>
-                <option value="Hospitality">Protocol, Dining & Prayers</option>
+                <option value="Plenary">Plenary & Joint Workshops</option>
+                <option value="Track A">Track A — Civil Service</option>
+                <option value="Track B">Track B — Religious Service</option>
+                <option value="Visit">Visits & Cultural Excursions</option>
+                <option value="Hospitality">Dining, Prayers & Breaks</option>
             `;
             trackSelect.value = prevTrack;
 
-            // Penapis Lokasi
-            const venueSelect = document.getElementById('venueFilter');
-            const prevVenue = venueSelect.value || 'ALL';
-            venueSelect.innerHTML = currentLang === 'ms' ? `
-                <option value="ALL">Semua Lokasi & Bilik</option>
-                <option value="Lower Hall">Lower Hall (OCIS)</option>
-                <option value="Damascus Room">Damascus Room (OCIS)</option>
-                <option value="Bukhara Room">Bukhara Room (OCIS)</option>
-                <option value="Jerusalem Room">Jerusalem Room (OCIS)</option>
-                <option value="Malaysia Auditorium">Malaysia Auditorium (OCIS)</option>
-                <option value="Dining Hall">Dining Hall / Centre</option>
-                <option value="External">Lokasi Luar (London / Stratford / Oxford Colleges)</option>
-            ` : `
-                <option value="ALL">All Venues & Rooms</option>
-                <option value="Lower Hall">Lower Hall (OCIS)</option>
-                <option value="Damascus Room">Damascus Room (OCIS)</option>
-                <option value="Bukhara Room">Bukhara Room (OCIS)</option>
-                <option value="Jerusalem Room">Jerusalem Room (OCIS)</option>
-                <option value="Malaysia Auditorium">Malaysia Auditorium (OCIS)</option>
-                <option value="Dining Hall">Dining Hall / Centre</option>
-                <option value="External">External Venues (London / Stratford / Oxford Colleges)</option>
-            `;
+            // 3. Lokasi
+            const uniqueVenues = [...new Set(scheduleData.map(s => s.venue))];
+            venueSelect.innerHTML = `<option value="ALL">${currentLang === 'ms' ? 'Semua Lokasi & Bilik' : 'All Venues & Rooms'}</option>` +
+                uniqueVenues.map(v => `<option value="${v}">${v}</option>`).join('');
             venueSelect.value = prevVenue;
 
-            // Penapis Bidang Penceramah
-            const domainSelect = document.getElementById('speakerDomainFilter');
-            const prevDomain = domainSelect.value || 'ALL';
+            // 4. Domain Penceramah
             domainSelect.innerHTML = currentLang === 'ms' ? `
-                <option value="ALL">Semua Bidang Kepakaran</option>
-                <option value="Governance">Tadbir Urus & Dasar Awam</option>
-                <option value="Islamic">Pengajian Islam, Waqf & Kewangan</option>
-                <option value="Tech">Teknologi, AI & Keselamatan Siber</option>
-                <option value="Leadership">Kepimpinan, Bimbingan & Budaya</option>
-                <option value="Dignitary">Tetamu Diraja & Kehormat</option>
+                <option value="ALL">Semua Bidang Kepakaran (27)</option>
+                <option value="Royal">Tetamu Diraja</option>
+                <option value="Leadership">Kepimpinan & Coaching</option>
+                <option value="Governance">Dasar Awam & Tadbir Urus</option>
+                <option value="Finance">Kewangan Islam & Ekonomi</option>
+                <option value="Islamic">Pengajian & Kepimpinan Islam</option>
+                <option value="Tech">Teknologi, AI & Siber</option>
+                <option value="Culture">Warisan & Kebudayaan</option>
             ` : `
-                <option value="ALL">All Areas of Expertise</option>
-                <option value="Governance">Governance & Public Policy</option>
-                <option value="Islamic">Islamic Studies, Waqf & Finance</option>
-                <option value="Tech">Technology, AI & Cybersecurity</option>
-                <option value="Leadership">Leadership, Coaching & Culture</option>
-                <option value="Dignitary">Royal & Distinguished Guests</option>
+                <option value="ALL">All Expertise Domains (27)</option>
+                <option value="Royal">Royal Patrons & Fellows</option>
+                <option value="Leadership">Leadership & Coaching</option>
+                <option value="Governance">Public Policy & Governance</option>
+                <option value="Finance">Islamic Finance & Economics</option>
+                <option value="Islamic">Islamic Studies & Leadership</option>
+                <option value="Tech">Technology, AI & Cyber</option>
+                <option value="Culture">Heritage & Culture</option>
             `;
             domainSelect.value = prevDomain;
         }
 
-        function getTrackBadge(track) {
-            switch (track) {
-                case 'Track A':
-                    return '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200">TRACK A • Civil Service</span>';
-                case 'Track B':
-                    return '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TRACK B • Religious Service</span>';
-                case 'Excursion':
-                    return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-100 text-teal-800 border border-teal-200">${currentLang === 'ms' ? 'Lawatan & Kebudayaan' : 'Excursion & Culture'}</span>`;
-                case 'Hospitality':
-                    return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">${currentLang === 'ms' ? 'Jamuan / Ibadah' : 'Dining / Prayers'}</span>`;
-                default:
-                    return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-royal-navy text-royal-amber">${currentLang === 'ms' ? 'Plenar / Teras' : 'Plenary / Core'}</span>`;
-            }
-        }
-
-        function toggleSessionStatus(sessionId) {
-            if (completedSessions.includes(sessionId)) {
-                completedSessions = completedSessions.filter(id => id !== sessionId);
-                showToast(currentLang === 'ms' ? 'Status sesi dikembalikan kepada Akan Datang.' : 'Session status reverted to Upcoming.');
-            } else {
-                completedSessions.push(sessionId);
-                showToast(currentLang === 'ms' ? 'Sesi ditandakan sebagai Selesai.' : 'Session marked as Completed.');
-            }
-            saveState();
-            renderSchedule();
-        }
-
         function getFilteredSchedule() {
-            const q = document.getElementById('scheduleSearch').value.toLowerCase().trim();
-            const dFilter = document.getElementById('dateFilter').value;
-            const tFilter = document.getElementById('trackFilter').value;
-            const vFilter = document.getElementById('venueFilter').value;
+            const q = (document.getElementById('scheduleSearch').value || '').toLowerCase().trim();
+            const dateVal = document.getElementById('dateFilter').value;
+            const trackVal = document.getElementById('trackFilter').value;
+            const venueVal = document.getElementById('venueFilter').value;
 
-            return scheduleData.filter(item => {
-                const matchSearch = !q || 
-                    item.title.toLowerCase().includes(q) || 
-                    item.speaker.toLowerCase().includes(q) || 
-                    item.venue.toLowerCase().includes(q) ||
-                    (item.noteMs && item.noteMs.toLowerCase().includes(q)) ||
-                    (item.noteEn && item.noteEn.toLowerCase().includes(q));
-                const matchDate = dFilter === 'ALL' || item.date === dFilter;
-                const matchTrack = tFilter === 'ALL' || item.track === tFilter;
-                const matchVenue = vFilter === 'ALL' || item.venueGroup === vFilter;
-                return matchSearch && matchDate && matchTrack && matchVenue;
+            return scheduleData.filter(s => {
+                const matchDate = dateVal === 'ALL' || s.dateKey === dateVal;
+                const matchTrack = trackVal === 'ALL' || s.track === trackVal;
+                const matchVenue = venueVal === 'ALL' || s.venue === venueVal;
+                const matchQuery = !q || s.title.toLowerCase().includes(q) || s.speaker.toLowerCase().includes(q) || s.venue.toLowerCase().includes(q);
+                return matchDate && matchTrack && matchVenue && matchQuery;
             });
-        }
-
-        function markAllVisibleComplete() {
-            const visible = getFilteredSchedule();
-            let added = 0;
-            visible.forEach(s => {
-                if (!completedSessions.includes(s.id)) {
-                    completedSessions.push(s.id);
-                    added++;
-                }
-            });
-            saveState();
-            renderSchedule();
-            showToast(currentLang === 'ms'
-                ? `${added} sesi dalam paparan semasa telah ditandakan selesai.`
-                : `${added} visible sessions marked as completed.`);
-        }
-
-        function resetFilters() {
-            document.getElementById('scheduleSearch').value = '';
-            document.getElementById('dateFilter').value = 'ALL';
-            document.getElementById('trackFilter').value = 'ALL';
-            document.getElementById('venueFilter').value = 'ALL';
-            renderSchedule();
         }
 
         function renderSchedule() {
@@ -1739,281 +1533,265 @@
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
-                        <p class="text-slate-500 text-sm">${currentLang === 'ms' ? 'Tiada sesi ditemui yang sepadan dengan kriteria penapis anda.' : 'No sessions found matching your filter criteria.'}</p>
-                        <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-royal-navy text-white text-xs font-semibold rounded-xl">${dict.resetFilterBtn}</button>
+                        <p class="text-slate-500 text-sm">${currentLang === 'ms' ? 'Tiada sesi ditemui mengikut kriteria penapis yang dipilih.' : 'No sessions found matching the selected filter criteria.'}</p>
                     </div>`;
                 return;
             }
 
-            const groupedByDay = {};
-            filtered.forEach(item => {
-                const dayKey = currentLang === 'ms' ? item.dayLabelMs : item.dayLabelEn;
-                const weekVal = currentLang === 'ms' ? item.weekMs : item.weekEn;
-                if (!groupedByDay[dayKey]) {
-                    groupedByDay[dayKey] = {
-                        week: weekVal,
-                        sessions: []
-                    };
-                }
-                groupedByDay[dayKey].sessions.push(item);
+            // Kumpulkan mengikut tarikh
+            const grouped = {};
+            filtered.forEach(s => {
+                if (!grouped[s.dateKey]) grouped[s.dateKey] = [];
+                grouped[s.dateKey].push(s);
             });
 
-            let html = '';
-            for (const [dayLabel, group] of Object.entries(groupedByDay)) {
-                html += `
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                    <div class="bg-royal-navy px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-royal-gold">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-royal-amber text-royal-navy">${group.week}</span>
-                            <h3 class="font-serif text-base sm:text-lg font-bold text-white">${dayLabel}</h3>
-                        </div>
-                        <span class="text-xs text-slate-300">${group.sessions.length} ${dict.sessionsScheduled}</span>
-                    </div>
-                    <div class="divide-y divide-slate-100">
-                `;
+            const trackBadgeMap = {
+                'Plenary': 'bg-royal-navy text-royal-amber border-royal-navy',
+                'Track A': 'bg-blue-50 text-blue-800 border-blue-200',
+                'Track B': 'bg-amber-50 text-amber-800 border-amber-300',
+                'Visit': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                'Hospitality': 'bg-slate-100 text-slate-600 border-slate-200'
+            };
 
-                group.sessions.forEach(s => {
+            container.innerHTML = Object.keys(grouped).map(dateKey => {
+                const sessions = grouped[dateKey];
+                const dayTitle = currentLang === 'ms' ? sessions[0].dayLabelMs : sessions[0].dayLabelEn;
+
+                const cardsHtml = sessions.map(s => {
                     const isDone = completedSessions.includes(s.id);
+                    const badgeClass = trackBadgeMap[s.track] || 'bg-slate-100 text-slate-700';
                     const noteText = currentLang === 'ms' ? s.noteMs : s.noteEn;
-                    const rowBg = isDone ? 'bg-emerald-50/40' : (s.track === 'Track A' ? 'bg-blue-50/20' : (s.track === 'Track B' ? 'bg-amber-50/20' : 'bg-white'));
-                    
-                    html += `
-                        <div class="p-4 sm:p-5 ${rowBg} hover:bg-royal-ivory/70 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1">
-                                <!-- Masa -->
-                                <div class="sm:w-28 shrink-0">
-                                    <span class="inline-block font-mono text-xs sm:text-sm font-bold text-royal-navy bg-royal-parchment px-2.5 py-1 rounded-lg border border-slate-200">
-                                        ${s.time}
-                                    </span>
-                                </div>
 
-                                <!-- Butiran Sesi -->
+                    return `
+                        <div class="p-4 sm:p-5 rounded-xl border ${isDone ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200/80 hover:border-royal-gold'} transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="flex flex-col sm:flex-row sm:items-start gap-3.5 flex-1">
+                                <div class="px-3 py-1.5 rounded-lg bg-royal-ivory border border-slate-200 text-xs font-bold text-royal-navy whitespace-nowrap self-start">
+                                    🕒 ${s.time}
+                                </div>
                                 <div class="space-y-1.5 flex-1">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        ${getTrackBadge(s.track)}
-                                        <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${badgeClass}">
+                                            ${s.track}
+                                        </span>
+                                        <span class="text-xs font-medium text-slate-500">
                                             📍 ${s.venue}
                                         </span>
-                                        ${s.noteId ? `
-                                            <button onclick="openNoteFromSchedule('${s.noteId}')" class="inline-flex items-center gap-1 text-xs font-semibold text-royal-navy bg-royal-lightGold/70 hover:bg-royal-amber px-2.5 py-0.5 rounded-md border border-royal-gold/40 transition-colors">
-                                                ${dict.viewLectureNoteBtn}
-                                            </button>
-                                        ` : ''}
                                     </div>
-                                    <h4 class="font-bold text-sm sm:text-base text-royal-navy ${isDone ? 'line-through text-slate-500' : ''}">
+                                    <h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-slate-400' : 'text-royal-navy'}">
                                         ${s.title}
                                     </h4>
-                                    <p class="text-xs sm:text-sm font-medium text-slate-700">
-                                        👤 ${s.speaker} <span class="text-slate-400 font-normal text-xs">— ${s.role}</span>
+                                    <p class="text-xs text-slate-600">
+                                        👤 ${s.speaker}
                                     </p>
                                     ${noteText ? `
-                                        <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2">
-                                            <span class="font-bold shrink-0">${dict.notePrefix}</span>
-                                            <span>${noteText}</span>
+                                        <div class="mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                                            <strong>${dict.notePrefix}</strong> ${noteText}
+                                        </div>
+                                    ` : ''}
+                                    ${s.noteId ? `
+                                        <div class="pt-1">
+                                            <button onclick="openNoteFromSchedule('${s.noteId}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-royal-lightGold/60 hover:bg-royal-amber/30 text-royal-navy border border-royal-gold/40 text-xs font-semibold transition-colors">
+                                                ${dict.openNoteBtn}
+                                            </button>
                                         </div>
                                     ` : ''}
                                 </div>
                             </div>
-
-                            <!-- Butang Tindakan Status -->
-                            <div class="flex items-center justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                                <button onclick="toggleSessionStatus('${s.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                                    isDone 
-                                    ? 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700' 
-                                    : 'bg-white text-slate-700 border border-slate-300 hover:border-royal-navy hover:text-royal-navy'
+                            <div class="self-end md:self-center shrink-0">
+                                <button onclick="toggleSessionComplete('${s.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+                                    isDone
+                                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                                    : 'bg-royal-ivory text-royal-navy border-slate-200 hover:border-royal-gold'
                                 }">
                                     ${isDone ? dict.doneBtn : dict.markDoneBtn}
                                 </button>
                             </div>
                         </div>
                     `;
-                });
+                }).join('');
 
-                html += `</div></div>`;
-            }
-
-            container.innerHTML = html;
+                return `
+                    <div class="bg-royal-parchment/50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between px-1">
+                            <h3 class="font-serif text-base sm:text-lg font-bold text-royal-navy">${dayTitle}</h3>
+                            <span class="text-xs font-semibold text-slate-500">${sessions.length} ${dict.sessionsScheduled}</span>
+                        </div>
+                        <div class="space-y-3">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
-        // =========================================================================
-        // 8. DIREKTORI PENCERAMAH & MODAL BIOGRAFI
-        // =========================================================================
-        function getInitials(name) {
-            return name.replace(/(Tan Sri|Dato'|Dr|Prof|Professor|Ms|Mr|Maulana|HRH|KDYMM|YB|Seri Paduka Baginda|Her Majesty)/gi, '')
-                       .trim()
-                       .split(/\s+/)
-                       .slice(0, 2)
-                       .map(n => n[0])
-                       .join('')
-                       .toUpperCase();
+        function toggleSessionComplete(sessionId) {
+            if (completedSessions.includes(sessionId)) {
+                completedSessions = completedSessions.filter(id => id !== sessionId);
+            } else {
+                completedSessions.push(sessionId);
+            }
+            saveState();
+            renderSchedule();
+        }
+
+        function markAllVisibleComplete() {
+            const visible = getFilteredSchedule();
+            visible.forEach(s => {
+                if (!completedSessions.includes(s.id)) {
+                    completedSessions.push(s.id);
+                }
+            });
+            saveState();
+            renderSchedule();
+            showToast(currentLang === 'ms' ? 'Semua sesi paparan ditandakan selesai.' : 'All visible sessions marked completed.');
+        }
+
+        function resetFilters() {
+            document.getElementById('scheduleSearch').value = '';
+            document.getElementById('dateFilter').value = 'ALL';
+            document.getElementById('trackFilter').value = 'ALL';
+            document.getElementById('venueFilter').value = 'ALL';
+            renderSchedule();
         }
 
         function renderSpeakers() {
-            const q = document.getElementById('speakerSearch').value.toLowerCase().trim();
-            const domain = document.getElementById('speakerDomainFilter').value;
             const grid = document.getElementById('speakersGrid');
+            const q = (document.getElementById('speakerSearch').value || '').toLowerCase().trim();
+            const domain = document.getElementById('speakerDomainFilter').value;
             const dict = i18n[currentLang];
 
             const filtered = speakersData.filter(sp => {
-                const matchSearch = !q || 
-                    sp.name.toLowerCase().includes(q) || 
-                    sp.title.toLowerCase().includes(q) || 
-                    sp.bio.toLowerCase().includes(q);
                 const matchDomain = domain === 'ALL' || sp.domain === domain;
-                return matchSearch && matchDomain;
+                const matchQuery = !q || sp.name.toLowerCase().includes(q) || sp.title.toLowerCase().includes(q) || sp.bio.toLowerCase().includes(q);
+                return matchDomain && matchQuery;
             });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">${currentLang === 'ms' ? 'Tiada penceramah ditemui untuk carian ini.' : 'No speakers found matching this search.'}</div>`;
-                return;
-            }
 
             grid.innerHTML = filtered.map(sp => {
-                const isRoyal = sp.domain === 'Dignitary';
-                const dLabel = currentLang === 'ms' ? sp.domainLabelMs : sp.domainLabelEn;
-                return `
-                <div onclick="openSpeakerModal('${sp.id}')" class="cursor-pointer group bg-white rounded-2xl p-5 shadow-sm border ${isRoyal ? 'border-royal-gold/60 bg-gradient-to-b from-royal-lightGold/15 to-white' : 'border-slate-200/80'} hover:border-royal-gold hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-12 h-12 rounded-xl ${isRoyal ? 'bg-royal-gold text-royal-navy' : 'bg-royal-navy text-royal-amber'} font-serif font-bold text-base flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                                ${getInitials(sp.name)}
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${isRoyal ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'} mb-1">
-                                    ${dLabel}
-                                </span>
-                                <h3 class="font-bold text-sm sm:text-base text-royal-navy group-hover:text-royal-gold transition-colors leading-snug">
-                                    ${sp.name}
-                                </h3>
-                                <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${sp.title}</p>
-                            </div>
-                        </div>
-                        <p class="text-xs text-slate-600 line-clamp-3 mt-3.5 leading-relaxed">
-                            ${sp.bio}
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-royal-navy group-hover:text-royal-gold">
-                        <span>${dict.readBioBtn}</span>
-                        <span>→</span>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function openSpeakerModal(speakerId) {
-            const sp = speakersData.find(s => s.id === speakerId);
-            if (!sp) return;
-
-            document.getElementById('modalAvatar').textContent = getInitials(sp.name);
-            document.getElementById('modalRoleTag').textContent = currentLang === 'ms' ? sp.domainLabelMs : sp.domainLabelEn;
-            document.getElementById('modalSpeakerName').textContent = sp.name;
-            document.getElementById('modalSpeakerTitle').textContent = sp.title;
-            document.getElementById('modalSpeakerBio').textContent = sp.bio;
-
-            const cleanName = sp.name.replace(/\(.*?\)/g, '').trim();
-            const lastNameToken = cleanName.split(' ').pop().toLowerCase();
-            const relatedSessions = scheduleData.filter(s => 
-                s.speaker.toLowerCase().includes(lastNameToken) && s.track !== 'Hospitality'
-            );
-
-            const sessionsContainer = document.getElementById('modalSpeakerSessions');
-            if (relatedSessions.length > 0) {
-                sessionsContainer.innerHTML = relatedSessions.map(rs => `
-                    <div class="p-3 rounded-xl bg-royal-ivory border border-slate-200 text-xs">
-                        <div class="flex flex-wrap items-center justify-between gap-1 font-bold text-royal-navy">
-                            <span>${currentLang === 'ms' ? rs.dayLabelMs : rs.dayLabelEn} • ${rs.time}</span>
-                            <span class="text-royal-gold">📍 ${rs.venue}</span>
-                        </div>
-                        <p class="text-slate-700 font-medium mt-1">${rs.title}</p>
-                    </div>
-                `).join('');
-            } else {
-                sessionsContainer.innerHTML = `<p class="text-xs text-slate-500 italic">${currentLang === 'ms' ? 'Sesi khas / protokol rasmi sepanjang program.' : 'Special session / official protocol during the programme.'}</p>`;
-            }
-
-            document.getElementById('speakerModal').classList.remove('hidden');
-        }
-
-        function closeSpeakerModal(event) {
-            if (!event || event.target.id === 'speakerModal') {
-                document.getElementById('speakerModal').classList.add('hidden');
-            }
-        }
-
-        // =========================================================================
-        // 9. PENGURUSAN SENARAI SEMAK LOGISTIK & TUGASAN
-        // =========================================================================
-        function renderChecklist() {
-            const container = document.getElementById('checklistContainer');
-            const dict = i18n[currentLang];
-            container.innerHTML = checklistState.map((item, idx) => {
-                const text = item.custom ? item.text : (currentLang === 'ms' ? item.textMs : item.textEn);
-                const category = currentLang === 'ms' ? (item.categoryMs || item.category) : (item.categoryEn || item.category);
-                const deadline = currentLang === 'ms' ? (item.deadlineMs || item.deadline) : (item.deadlineEn || item.deadline);
+                const roleLabel = currentLang === 'ms' ? sp.domainLabelMs : sp.domainLabelEn;
+                const isRoyal = sp.domain === 'Royal';
 
                 return `
-                <div class="p-3.5 rounded-xl border ${item.done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-royal-ivory border-slate-200/80'} flex items-start justify-between gap-3 transition-all">
-                    <label class="flex items-start gap-3 cursor-pointer flex-1">
-                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist(${idx})" class="mt-1 w-4 h-4 rounded text-royal-navy focus:ring-royal-gold cursor-pointer">
+                    <div onclick="openSpeakerModal('${sp.id}')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm border ${isRoyal ? 'border-royal-gold bg-gradient-to-b from-royal-lightGold/20 to-white' : 'border-slate-200/80'} hover:border-royal-gold hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
-                            <span class="text-xs sm:text-sm font-medium ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}">
-                                ${text}
-                            </span>
-                            <div class="flex flex-wrap items-center gap-2 mt-1">
-                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${category}</span>
-                                <span class="text-[11px] text-royal-gold font-semibold">${dict.targetDate}: ${deadline}</span>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-xl ${isRoyal ? 'bg-royal-amber text-royal-navy' : 'bg-royal-navy text-royal-amber'} font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-sm">
+                                    ${getInitials(sp.name)}
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${isRoyal ? 'bg-royal-amber/30 text-royal-navy' : 'bg-slate-100 text-slate-600'} mb-1">
+                                        ${roleLabel}
+                                    </span>
+                                    <h3 class="font-serif font-bold text-base text-royal-navy leading-snug">${sp.name}</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">${sp.title}</p>
+                                </div>
                             </div>
+                            <p class="text-xs text-slate-600 mt-3.5 line-clamp-3 leading-relaxed">
+                                ${sp.bio}
+                            </p>
                         </div>
-                    </label>
-                    ${item.custom ? `
-                        <button onclick="deleteCustomTask(${idx})" class="text-xs text-red-500 hover:text-red-700 px-2 py-1" title="Padam">✕</button>
-                    ` : ''}
-                </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-royal-gold">
+                            <span>${dict.readBioBtn}</span>
+                            <span>→</span>
+                        </div>
+                    </div>
                 `;
             }).join('');
-            updateKPIs();
         }
 
-        function toggleChecklist(index) {
-            checklistState[index].done = !checklistState[index].done;
-            saveState();
-            renderChecklist();
-            showToast(checklistState[index].done
-                ? (currentLang === 'ms' ? 'Tugasan ditandakan selesai.' : 'Task marked as completed.')
-                : (currentLang === 'ms' ? 'Status tugasan dikemas kini.' : 'Task status updated.'));
+        function updateKPIs() {
+            const totalSessions = scheduleData.length;
+            const doneCount = completedSessions.length;
+            const pct = totalSessions > 0 ? Math.round((doneCount / totalSessions) * 100) : 0;
+
+            const totalEl = document.getElementById('kpiTotalSessions');
+            const pctEl = document.getElementById('kpiProgressPercent');
+            const countEl = document.getElementById('kpiProgressCount');
+            const barEl = document.getElementById('kpiProgressBar');
+
+            if (totalEl) totalEl.textContent = currentLang === 'ms' ? `${totalSessions} Sesi` : `${totalSessions} Sessions`;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (countEl) countEl.textContent = currentLang === 'ms' ? `(${doneCount}/${totalSessions} sesi selesai)` : `(${doneCount}/${totalSessions} completed)`;
+            if (barEl) barEl.style.width = `${pct}%`;
+
+            const doneTasks = checklistState.filter(c => c.done).length;
+            const badgeEl = document.getElementById('checklistBadge');
+            if (badgeEl) {
+                badgeEl.textContent = currentLang === 'ms'
+                    ? `${doneTasks} / ${checklistState.length} Selesai`
+                    : `${doneTasks} / ${checklistState.length} Done`;
+            }
         }
 
-        function addCustomTask(e) {
-            e.preventDefault();
-            const input = document.getElementById('newTaskInput');
-            const val = input.value.trim();
-            if (!val) return;
-            checklistState.push({
-                id: 'custom_' + Date.now(),
-                text: val,
-                categoryMs: 'Nota Penyelaras',
-                categoryEn: 'Coordinator Note',
-                deadlineMs: 'Semasa Program',
-                deadlineEn: 'During Programme',
-                done: false,
-                custom: true
+        function initCharts() {
+            const ctx1 = document.getElementById('curriculumChart');
+            const ctx2 = document.getElementById('dailyDensityChart');
+            if (!ctx1 || !ctx2 || typeof Chart === 'undefined') return;
+
+            if (curriculumChartInstance) curriculumChartInstance.destroy();
+            if (dailyChartInstance) dailyChartInstance.destroy();
+
+            const counts = {
+                Plenary: scheduleData.filter(s => s.track === 'Plenary').length,
+                TrackA: scheduleData.filter(s => s.track === 'Track A').length,
+                TrackB: scheduleData.filter(s => s.track === 'Track B').length,
+                Visit: scheduleData.filter(s => s.track === 'Visit').length,
+                Hospitality: scheduleData.filter(s => s.track === 'Hospitality').length
+            };
+
+            curriculumChartInstance = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: currentLang === 'ms'
+                        ? ['Plenar & Bengkel', 'Track A (Awam)', 'Track B (Agama)', 'Lawatan & Budaya', 'Sajian & Solat']
+                        : ['Plenary & Workshops', 'Track A (Civil)', 'Track B (Religious)', 'Visits & Culture', 'Dining & Prayers'],
+                    datasets: [{
+                        data: [counts.Plenary, counts.TrackA, counts.TrackB, counts.Visit, counts.Hospitality],
+                        backgroundColor: ['#0B1D3A', '#2563EB', '#D4AF37', '#059669', '#CBD5E1'],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11, family: 'Inter' } } }
+                    },
+                    cutout: '62%'
+                }
             });
-            input.value = '';
-            saveState();
-            renderChecklist();
-            showToast(currentLang === 'ms' ? 'Tugasan baharu berjaya ditambah.' : 'New task successfully added.');
+
+            const uniqueDates = [...new Set(scheduleData.map(s => s.dateKey))];
+            const shortLabels = uniqueDates.map(d => {
+                const [, m, day] = d.split('-');
+                return `${parseInt(day, 10)} ${m === '11' ? 'Nov' : (currentLang === 'ms' ? 'Dis' : 'Dec')}`;
+            });
+            const dailyCounts = uniqueDates.map(d => scheduleData.filter(s => s.dateKey === d).length);
+
+            dailyChartInstance = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: shortLabels,
+                    datasets: [{
+                        label: currentLang === 'ms' ? 'Bilangan Sesi' : 'Number of Sessions',
+                        data: dailyCounts,
+                        backgroundColor: '#0B1D3A',
+                        hoverBackgroundColor: '#C8962E',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 11 } }, grid: { color: '#F1F5F9' } },
+                        x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+                    }
+                }
+            });
         }
 
-        function deleteCustomTask(index) {
-            checklistState.splice(index, 1);
-            saveState();
-            renderChecklist();
-            showToast(currentLang === 'ms' ? 'Tugasan dipadam.' : 'Task deleted.');
-        }
-
-        // =========================================================================
-        // 10. INISIALISASI APLIKASI
         // =========================================================================
         // 10. PANGKALAN DATA NOTA CERAMAH & BAHAN BACAAN (5 DOKUMEN PDF)
         // =========================================================================
