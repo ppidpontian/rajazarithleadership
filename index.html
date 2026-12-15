@@ -160,6 +160,10 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                     <span data-i18n="navContacts">Hubungan OCIS & Lokasi</span>
                 </button>
+                <button onclick="switchTab('notes')" id="nav-notes" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-200 hover:bg-white/10">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span data-i18n="navNotes">Nota Ceramah & Bacaan (5)</span>
+                </button>
             </nav>
         </div>
     </header>
@@ -532,6 +536,38 @@
             </div>
         </section>
 
+        <!-- ========================================== -->
+        <!-- TAB 6: NOTA SYARAHAN & BAHAN BACAAN        -->
+        <!-- ========================================== -->
+        <section id="tab-notes" class="tab-content hidden space-y-6">
+            <!-- Header Tab Nota -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-royal-lightGold/60 text-royal-navy border border-royal-gold/40 mb-1.5" data-i18n="notesRepoBadge">
+                            Repositori Ilmu & Refleksi Oxford
+                        </span>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-royal-navy" data-i18n="notesHeaderTitle">Nota Ceramah, Bahan Pra-Bacaan & Refleksi Peserta</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="notesHeaderSub">Ringkasan eksekutif berstruktur daripada bahan syarahan, slaid bengkel dan refleksi rasmi program.</p>
+                    </div>
+                    <div class="relative w-full md:w-72">
+                        <input type="text" id="notesSearch" oninput="renderNotes()" placeholder="Cari konsep, kajian kes, tokoh..." class="w-full pl-9 pr-3 py-2.5 bg-royal-ivory border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-royal-gold">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                </div>
+
+                <!-- Pil Penapis Dokumen Nota -->
+                <div id="notesFilterBar" class="flex overflow-x-auto gap-2 mt-5 pt-4 border-t border-slate-100 pb-1 no-scrollbar">
+                    <!-- Dijana oleh JS -->
+                </div>
+            </div>
+
+            <!-- Paparan Kandungan Nota Terpilih -->
+            <div id="notesContentContainer" class="space-y-6">
+                <!-- Dijana oleh JS -->
+            </div>
+        </section>
+
     </main>
 
     <!-- Modal Profil Biografi Penceramah -->
@@ -603,6 +639,12 @@
                 navSpeakers: 'Direktori Penceramah (27)',
                 navLogistics: 'Tugasan & Logistik Peserta',
                 navContacts: 'Hubungan OCIS & Lokasi',
+                navNotes: 'Nota Ceramah & Bacaan (5)',
+                notesRepoBadge: 'Repositori Ilmu & Refleksi Oxford',
+                notesHeaderTitle: 'Nota Ceramah, Bahan Pra-Bacaan & Refleksi Peserta',
+                notesHeaderSub: 'Ringkasan eksekutif berstruktur daripada bahan syarahan, slaid bengkel dan refleksi rasmi program.',
+                searchNotesPlaceholder: 'Cari konsep, kajian kes, tokoh...',
+                viewLectureNoteBtn: '📖 Buka Nota Ceramah',
                 kpiDurationLabel: 'Tempoh Program',
                 kpiDurationVal: '16 Hari',
                 kpiDurationSub: '23 Nov – 8 Dis 2026 (Oxford & London)',
@@ -672,6 +714,12 @@
                 navSpeakers: 'Speakers Directory (27)',
                 navLogistics: 'Tasks & Participant Logistics',
                 navContacts: 'OCIS Contacts & Venues',
+                navNotes: 'Lecture Notes & Readings (5)',
+                notesRepoBadge: 'Oxford Knowledge & Reflection Repository',
+                notesHeaderTitle: 'Lecture Notes, Pre-Reading Materials & Participant Reflections',
+                notesHeaderSub: 'Structured executive summaries from lecture handouts, workshop slides, and official programme reflections.',
+                searchNotesPlaceholder: 'Search concepts, case studies, figures...',
+                viewLectureNoteBtn: '📖 Open Lecture Notes',
                 kpiDurationLabel: 'Programme Duration',
                 kpiDurationVal: '16 Days',
                 kpiDurationSub: '23 Nov – 8 Dec 2026 (Oxford & London)',
@@ -827,7 +875,7 @@
         const scheduleData = [
             // HARI 1: ISNIN 23 NOV
             { id: 's1', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Introduction to the Leadership Programme', speaker: 'Professor Shahid Jameel', role: 'Sultan Qaboos Fellow, OCIS; Research Fellow, Green Templeton College; Programme Coordinator', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
-            { id: 's2', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '10:00', title: 'What does it mean to lead? Leadership, Authority & Public Good', speaker: 'Tan Sri Abdul Wahid bin Omar', role: 'Formerly Minister of Economic Planning, Malaysia; Chairman of PNB; President and CEO of Maybank', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
+            { id: 's2', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '10:00', title: 'What does it mean to lead? Leadership, Authority & Public Good', speaker: 'Tan Sri Abdul Wahid bin Omar', role: 'Formerly Minister of Economic Planning, Malaysia; Chairman of PNB; President and CEO of Maybank', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '', noteId: 'note-wahid' },
             { id: 's3', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
             { id: 's4', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '14:00', title: 'The Idea of a Collegiate University (Peripatetic Lecture)', speaker: "Dato' Dr Afifi Al-Akiti", role: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow, Worcester College, Oxford', venue: 'Worcester College', venueGroup: 'External', track: 'Excursion', noteMs: 'Syarahan berjalan kaki (peripatetic lecture) bermula di Worcester College.', noteEn: 'Peripatetic lecture starting at Worcester College.' },
             { id: 's5', date: '23 Nov', dateEn: '23 Nov', dayLabelMs: 'Isnin, 23 November 2026', dayLabelEn: 'Monday, 23rd November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
@@ -839,9 +887,9 @@
             { id: 's9', date: '24 Nov', dateEn: '24 Nov', dayLabelMs: 'Selasa, 24 November 2026', dayLabelEn: 'Tuesday, 24th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '18:30', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
 
             // HARI 3: RABU 25 NOV
-            { id: 's10', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Governance, Ethics & Institutional Trust', speaker: 'Dr Basil Mustafa', role: 'Senior Associate Member, Oxford Centre for Islamic Studies', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '' },
+            { id: 's10', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '09:30', title: 'Governance, Ethics & Institutional Trust', speaker: 'Dr Basil Mustafa', role: 'Senior Associate Member, Oxford Centre for Islamic Studies', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: '', noteEn: '', noteId: 'note-basil' },
             { id: 's11', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '12:30', title: 'Lunch and Zuhr prayers', speaker: 'OCIS Hospitality & Imam', role: 'Midday Break & Zuhr Congregational Prayers', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
-            { id: 's12', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '16:30', title: 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World', speaker: 'Dr Steven Monroe', role: 'National University of Singapore (NUS)', venue: 'Jerusalem Room', venueGroup: 'Jerusalem Room', track: 'Plenary', noteMs: 'Syarahan Akademik Khas di Jerusalem Room.', noteEn: 'Special Academic Lecture at Jerusalem Room.' },
+            { id: 's12', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '16:30', title: 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World', speaker: 'Dr Steven Monroe', role: 'National University of Singapore (NUS)', venue: 'Jerusalem Room', venueGroup: 'Jerusalem Room', track: 'Plenary', noteMs: 'Syarahan Akademik Khas di Jerusalem Room.', noteEn: 'Special Academic Lecture at Jerusalem Room.', noteId: 'note-monroe' },
             { id: 's13', date: '25 Nov', dateEn: '25 Nov', dayLabelMs: 'Rabu, 25 November 2026', dayLabelEn: 'Wednesday, 25th November 2026', weekMs: 'Minggu 1', weekEn: 'Week 1', time: '19:00', title: 'Dinner at the Centre', speaker: 'OCIS Dining Hall', role: 'Group Dinner', venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
 
             // HARI 4: KHAMIS 26 NOV
@@ -892,7 +940,7 @@
 
             // HARI 12: JUMAAT 4 DIS
             { id: 's44', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'TRACK A (Civil Service): Crisis and Communications in Government & From Strategy to Policy', speaker: 'Mr Fabian Hartwell & Ms Hajarah Chaudhry', role: 'Team Leader, Geopolitics Directorate (FCDO) | Strategy Lead, MHCLG & Co-Chair MHCLG Muslim Network', venue: 'Bukhara Room', venueGroup: 'Bukhara Room', track: 'Track A', noteMs: 'Dua modul berturut-turut untuk Trek Perkhidmatan Awam di Bukhara Room.', noteEn: 'Consecutive morning modules for the Civil Service track in Bukhara Room.' },
-            { id: 's45', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'TRACK B (Religious Service): Challenges in Religious Leadership', speaker: "Dato' Dr Afifi Al-Akiti", role: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow in Theology, Worcester College', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Track B', noteMs: '', noteEn: '' },
+            { id: 's45', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30', title: 'TRACK B (Religious Service): Challenges in Religious Leadership', speaker: "Dato' Dr Afifi Al-Akiti", role: 'Kuwait Fellow in Islamic Studies, OCIS; Fellow in Theology, Worcester College', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Track B', noteMs: '', noteEn: '', noteId: 'note-religious' },
             { id: 's46', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: "Lunch and Jumu'ah prayers", speaker: 'OCIS Hospitality & Imam', role: "Lunch & Friday Jumu'ah Prayers", venue: 'Dining Hall / Centre', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: '', noteEn: '' },
             { id: 's47', date: '4 Dis', dateEn: '4 Dec', dayLabelMs: 'Jumaat, 4 Disember 2026', dayLabelEn: 'Friday, 4th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '14:30', title: 'Designing a Social Impact Initiative or Waqf for Johor', speaker: 'Dr Abdulkader Thomas', role: 'Sultan Nazrin Shah Fellow for Islamic Capital Markets, Oxford Centre for Islamic Studies', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: 'Malam: Peserta menguruskan sendiri makan malam.', noteEn: "Evening: Participants' own arrangements for dinner." },
 
@@ -909,7 +957,7 @@
             { id: 's53', date: '7 Dis', dateEn: '7 Dec', dayLabelMs: 'Isnin, 7 Disember 2026', dayLabelEn: 'Monday, 7th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '18:30', title: "Dinner with HE Dato' Mohammed Ridha bin Dato' Abd Kadir", speaker: "HE Dato' Mohammed Ridha bin Dato' Abd Kadir", role: 'State Secretary of Johor', venue: 'Dining Hall', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: 'Majlis Makan Malam Rasmi bersama Setiausaha Kerajaan Johor.', noteEn: 'Official Dinner with the State Secretary of Johor.' },
 
             // HARI 16: SELASA 8 DIS
-            { id: 's54', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30 - 11:30', title: 'Module: Johor Leadership Action Plan', speaker: 'Professor Shahid Jameel', role: 'Oxford Centre for Islamic Studies', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: 'Pembentangan akhir pelan tindakan strategik untuk Negeri Johor.', noteEn: 'Final presentation of the Johor Leadership Action Plan.' },
+            { id: 's54', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '09:30 - 11:30', title: 'Module: Johor Leadership Action Plan', speaker: 'Professor Shahid Jameel', role: 'Oxford Centre for Islamic Studies', venue: 'Damascus Room', venueGroup: 'Damascus Room', track: 'Plenary', noteMs: 'Pembentangan akhir pelan tindakan strategik untuk Negeri Johor.', noteEn: 'Final presentation of the Johor Leadership Action Plan.', noteId: 'note-kejora' },
             { id: 's55', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '12:30', title: 'Closing Ceremony presided over by Her Majesty Raja Zarith Sofiah, Queen of Malaysia', speaker: 'Her Majesty Raja Zarith Sofiah', role: 'Queen of Malaysia', venue: 'Lower Hall', venueGroup: 'Lower Hall', track: 'Plenary', noteMs: 'Istiadat Majlis Penutup Rasmi disempurnakan oleh KDYMM Raja Zarith Sofiah.', noteEn: 'Official Closing Ceremony presided over by Her Majesty Raja Zarith Sofiah, Queen of Malaysia.' },
             { id: 's56', date: '8 Dis', dateEn: '8 Dec', dayLabelMs: 'Selasa, 8 Disember 2026', dayLabelEn: 'Tuesday, 8th December 2026', weekMs: 'Minggu 2', weekEn: 'Week 2', time: '13:30', title: 'Luncheon in honour of Her Majesty Raja Zarith Sofiah', speaker: 'Dr Farhan Nizami', role: 'Director of the Oxford Centre for Islamic Studies', venue: 'Dining Hall', venueGroup: 'Dining Hall', track: 'Hospitality', noteMs: 'Majlis Santapan Tengah Hari bagi memuliakan keberangkatan KDYMM Raja Zarith Sofiah.', noteEn: 'Luncheon in honour of Her Majesty Raja Zarith Sofiah hosted by Dr Farhan Nizami.' }
         ];
@@ -1278,6 +1326,9 @@
             document.getElementById('scheduleSearch').placeholder = dict.searchSchedPlaceholder;
             document.getElementById('speakerSearch').placeholder = dict.searchSpeakerPlaceholder;
             document.getElementById('newTaskInput').placeholder = dict.newTaskPlaceholder;
+            if (document.getElementById('notesSearch')) {
+                document.getElementById('notesSearch').placeholder = dict.searchNotesPlaceholder;
+            }
 
             // Kemas kini dropdown penapis & komponen dinamik
             populateFilters();
@@ -1287,6 +1338,8 @@
             renderSchedule();
             renderSpeakers();
             renderChecklist();
+            renderNotesFilterBar();
+            renderNotes();
             updateKPIs();
             initCharts();
         }
@@ -1741,6 +1794,11 @@
                                         <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md">
                                             📍 ${s.venue}
                                         </span>
+                                        ${s.noteId ? `
+                                            <button onclick="openNoteFromSchedule('${s.noteId}')" class="inline-flex items-center gap-1 text-xs font-semibold text-royal-navy bg-royal-lightGold/70 hover:bg-royal-amber px-2.5 py-0.5 rounded-md border border-royal-gold/40 transition-colors">
+                                                ${dict.viewLectureNoteBtn}
+                                            </button>
+                                        ` : ''}
                                     </div>
                                     <h4 class="font-bold text-sm sm:text-base text-royal-navy ${isDone ? 'line-through text-slate-500' : ''}">
                                         ${s.title}
@@ -1956,6 +2014,452 @@
 
         // =========================================================================
         // 10. INISIALISASI APLIKASI
+        // =========================================================================
+        // 10. PANGKALAN DATA NOTA CERAMAH & BAHAN BACAAN (5 DOKUMEN PDF)
+        // =========================================================================
+        let activeNoteId = 'ALL';
+
+        const lectureNotesData = [
+            {
+                id: 'note-wahid',
+                tagMs: 'Bahan Pra-Bacaan • 23 Nov 2026',
+                tagEn: 'Pre-Reading Material • 23 Nov 2026',
+                titleMs: 'Leadership, Authority and Public Value: What does it mean to Lead with Purpose',
+                titleEn: 'Leadership, Authority and Public Value: What does it mean to Lead with Purpose',
+                author: 'Tan Sri Abdul Wahid Omar (Visiting Fellow, OCIS)',
+                summaryMs: 'Pengalaman kepimpinan korporat dan sektor awam selama 39 tahun (UEM Group, Telekom Malaysia, Maybank, Menteri di JPM, PNB & Bursa Malaysia) yang berteraskan tujuan murni (Purpose), asas perniagaan yang kukuh, dan kelestarian organisasi.',
+                summaryEn: '39 years of corporate and public sector leadership experience (UEM Group, Telekom Malaysia, Maybank, Minister in PMD, PNB & Bursa Malaysia) anchored on Purpose, business fundamentals, and organisational sustainability.',
+                sections: [
+                    {
+                        headingMs: '1. Kajian Kes Transformasi Korporat & Sektor Awam',
+                        headingEn: '1. Corporate & Public Sector Turnaround Case Studies',
+                        pointsMs: [
+                            '<strong>UEM Group (2001–2004):</strong> Menangani hutang RM30 bilion dan 24,000 kakitangan sebagai misi nasional. Menstruktur semula konsesi PLUS (kadar tol diturunkan daripada 5% kepada 3.3% setiap 3 tahun), penyenaraian IPO PLUS (Julai 2002), dan mengurangkan hutang separuh kepada RM16 bilion dengan keuntungan RM500 juta setahun.',
+                            '<strong>Telekom Malaysia (2004–2008):</strong> Transformasi budaya daripada jabatan kerajaan kepada syarikat serantau (menghapuskan rehat teh pagi/petang, melaksanakan 5 hari bekerja, menjenamakan Kedai Telekom kepada TM Points), serta demerger Axiata Group (April 2008) dan memposisikan TM sebagai peneraju Jalur Lebar Berkelajuan Tinggi (HSBB).',
+                            '<strong>Maybank (2008–2013):</strong> Menghadapi Krisis Kewangan Global 2008 dan pengambilalihan RM11 bilion (merunding semula harga BII Indonesia lebih rendah RM1 bilion). Melaksanakan pelan LEAP30, memperkenalkan misi <em>"Humanising Financial Services"</em>, dan strategi <em>"Islamic First"</em> yang menjadikan Maybank Islamic bank Islam ke-5 terbesar di dunia (aset RM390 bilion, 72% pembiayaan domestik).',
+                            '<strong>Perkhidmatan Negara & Bursa Malaysia (2013–2025):</strong> Merangka RMKe-11, rasionalisasi subsidi & GST, menubuhkan <em>Bursa Carbon Exchange</em> (pasaran karbon sukarela patuh Syariah pertama dunia), <em>Bursa Gold Dinar</em>, dan ETF berciri Waqf pertama di dunia (2024).'
+                        ],
+                        pointsEn: [
+                            '<strong>UEM Group (2001–2004):</strong> Addressed RM30B debt and 24,000 employees as a national mission. Restructured PLUS toll concessions (lowering rate hike from 5% to 3.3% every 3 years), listed PLUS IPO (July 2002), halved group debt to RM16B, and restored RM500M annual profit.',
+                            '<strong>Telekom Malaysia (2004–2008):</strong> Cultural shift from government department to regional telco (removed morning/afternoon tea breaks, adopted 5-day workweek, revamped Kedai Telekom into TM Points), demerged Axiata Group (April 2008), and positioned TM as National HSBB champion.',
+                            '<strong>Maybank (2008–2013):</strong> Navigated the 2008 Global Financial Crisis and RM11B acquisitions (renegotiating BII Indonesia RM1B lower). Executed LEAP30, adopted the <em>"Humanising Financial Services"</em> mission, and pioneered the <em>"Islamic First"</em> strategy—propelling Maybank Islamic to 5th largest globally (RM390B assets, 72% of domestic financing).',
+                            '<strong>National Service & Bursa Malaysia (2013–2025):</strong> Crafted the 11th Malaysia Plan, fiscal & subsidy rationalisation, launched the world\'s first Shariah-compliant voluntary carbon market (<em>Bursa Carbon Exchange</em>), <em>Bursa Gold Dinar</em>, and the world\'s first Waqf-featured ETF (2024).'
+                        ]
+                    },
+                    {
+                        headingMs: '2. Tiga Teras Kelestarian Organisasi',
+                        headingEn: '2. Three Pillars of Organisational Sustainability',
+                        pointsMs: [
+                            '<strong>Pemilihan Pemimpin Berteraskan 3 Prasyarat:</strong> <em>Integriti Tanpa Kompromi</em> (melakukan perkara yang betul walaupun tiada siapa melihat), <em>Kompetensi</em> (ilmu dan kemahiran melaksanakan tugas), dan <em>Kerendahan Hati / Humility</em> (menghormati orang lain dan menyedari perlunya kerja berpasukan).',
+                            '<strong>Perancangan Penggantian (Succession Planning):</strong> Mengenal pasti 3 calon berpotensi bagi jawatan CEO hingga CEO-3 dengan nisbah seimbang 75%–80% bakat dalaman (<em>grow your own timber</em>) dan 20%–25% pengambilan luaran untuk menyegarkan organisasi.',
+                            '<strong>Kepelbagaian & Mengawal Kesinambungan Kronisme:</strong> Mewaspadai rantaian <em>Affinity → Favoritism → Cronyism → Prejudice</em> agar organisasi tidak kehilangan bakat berkualiti akibat kecenderungan kelompok.'
+                        ],
+                        pointsEn: [
+                            '<strong>Selecting Leaders on 3 Prerequisites:</strong> <em>Unquestionable Integrity</em> (doing the right thing when no one is watching), <em>Competence</em> (necessary skills and knowledge), and <em>Humility</em> (mutual respect, staying grounded, and valuing teamwork).',
+                            '<strong>Succession Planning & Talent Review:</strong> Identify 3 potential candidates for CEO down to CEO-3 roles, balancing 75%–80% internal promotions (<em>grow your own timber</em>) with 20%–25% external hires to rejuvenate perspectives.',
+                            '<strong>Diversity & Guarding Against Prejudice:</strong> Manage the <em>Affinity → Favoritism → Cronyism → Prejudice</em> continuum so natural affinity never deprives the institution of top talent.'
+                        ]
+                    },
+                    {
+                        headingMs: '3. Sepuluh Renungan Utama Kepimpinan (Ten Thoughts on Leadership)',
+                        headingEn: '3. Ten Thoughts on Leadership',
+                        pointsMs: [
+                            '1) Pemimpin lestari berpegang pada Tujuan (Purpose) untuk meraih barakah. 2) Hayati Integriti, Kompetensi & Kerendahan Hati. 3) Tiada jalan pintas—bekerja keras dan bekerja pintar. 4) Jangan berhenti belajar & manfaatkan teknologi. 5) Fokus pada amanah semasa; reputasi akan mendahului anda.',
+                            '6) Utamakan isi berbanding rupa (<em>Substance over Form</em>). 7) Terus berinovasi (Strategi Lautan Biru). 8) Hayati kelestarian (Sustainability). 9) Kekal cergas dan sihat. 10) Sentiasa bersyukur, membantu, baik hati dan menyenangkan.'
+                        ],
+                        pointsEn: [
+                            '1) Believe in Purpose to gain barakah. 2) Embrace Integrity, Competence & Humility. 3) No shortcuts—work hard and smart. 4) Never stop learning & leverage technology. 5) Focus on the task at hand; your reputation will precede you.',
+                            '6) Address fundamentals rather than form (<em>Substance over Form</em>). 7) Keep innovating (Blue Ocean thinking). 8) Embrace technology and sustainability. 9) Stay fit and healthy. 10) Be grateful, helpful, kind, and pleasant.'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'note-basil',
+                tagMs: 'Nota Sesi & Bengkel • 25–26 Nov 2026',
+                tagEn: 'Session & Workshop Notes • 25–26 Nov 2026',
+                titleMs: 'Governance, Ethics & Institutional Trust (Rangka Kerja Pembangunan Kepimpinan)',
+                titleEn: 'Governance, Ethics & Institutional Trust (Leadership Development Framework)',
+                author: 'Dr Basil Mustafa (Senior Associate Member, OCIS)',
+                summaryMs: 'Seminar kepimpinan berasaskan nilai yang menggabungkan kecemerlangan profesional dengan kompetensi moral ("Melatih jiwa adalah sama penting dengan melatih minda"), merangkumi Model Kepimpinan Autentik Bill George, kajian kes global, dan Senarai 45 Nilai Teras.',
+                summaryEn: 'Values-based leadership seminar pairing professional excellence with moral competence ("Training the soul is as important as training the mind"), covering Bill George\'s Authentic Leadership Model, global case studies, and the 45 Core Values.',
+                sections: [
+                    {
+                        headingMs: '1. Falsafah Pendidikan & Tiga Dimensi Pertumbuhan Holistik',
+                        headingEn: '1. Educational Philosophy & Three Dimensions of Holistic Growth',
+                        pointsMs: [
+                            '<strong>Keseimbangan Jiwa & Minda:</strong> Pembangunan mampan memerlukan pemimpin yang menyatukan keupayaan tinggi dengan piawaian etika. Laporan Majlis Forum Ekonomi Dunia (WEF) menegaskan nilai di tempat kerja menjadi penentu kejayaan menghadapi Revolusi Industri Keempat.',
+                            '<strong>3 Dimensi Pertumbuhan:</strong> <em>Spiritual</em> (motivasi bertindak dengan integriti moral), <em>Kognitif</em> (piawaian profesional dan inovasi), dan <em>Emosi</em> (kesedaran kendiri serta dinamik pasukan).'
+                        ],
+                        pointsEn: [
+                            '<strong>Soul & Mind Balance:</strong> Sustainable development requires leaders uniting high capability with ethical standards. A World Economic Forum (WEF) council report concluded workplace values make the difference between success and failure in the Fourth Industrial Revolution.',
+                            '<strong>3 Dimensions of Growth:</strong> <em>Spiritual</em> (motivation to act with moral integrity), <em>Cognitive</em> (professional standards and innovation), and <em>Emotional</em> (self-awareness and team dynamics).'
+                        ]
+                    },
+                    {
+                        headingMs: '2. Lima Dimensi Kepimpinan Autentik (Bill George - Medtronic / HBS)',
+                        headingEn: '2. Five Dimensions of Authentic Leadership (Bill George - Medtronic / HBS)',
+                        pointsMs: [
+                            '<strong>1. Tujuan (Purpose):</strong> Memahami mengapa organisasi wujud (contoh: Fabio Barbosa di Banco Real menjadikan kewangan sebagai alat berkhidmat kepada masyarakat).',
+                            '<strong>2. Nilai (Values):</strong> Diterjemahkan dalam keputusan sebenar, bukan sekadar slogan CSR di laman web.',
+                            '<strong>3. Hubungan (Relationships):</strong> Kepercayaan bersama yang memupuk prestasi dan mutu penyampaian.',
+                            '<strong>4. Disiplin Diri (Self-Discipline):</strong> Mengotakan kata (<em>Walk the talk</em>) berbanding bergantung pada imej korporat.',
+                            '<strong>5. Hati & Misi (Heart & Mission):</strong> Keterlibatan penuh semangat demi impak kemasyarakatan.'
+                        ],
+                        pointsEn: [
+                            '<strong>1. Purpose:</strong> Understanding why the organisation exists (e.g., Brazilian banker Fabio Barbosa at Banco Real framing finance as a tool to serve society).',
+                            '<strong>2. Values:</strong> Embedded in actual business decisions rather than posted merely as online CSR messaging.',
+                            '<strong>3. Relationships:</strong> Mutual trust fostering workplace performance and service quality.',
+                            '<strong>4. Self-Discipline:</strong> "Walk the talk" rather than relying purely on corporate public image.',
+                            '<strong>5. Heart & Mission:</strong> Passionate engagement and enthusiasm for societal impact.'
+                        ]
+                    },
+                    {
+                        headingMs: '3. Bukti Kajian Kes & Teladan Kepimpinan Global',
+                        headingEn: '3. Global Case Studies & Leadership Role Models',
+                        pointsMs: [
+                            '<strong>Saleh Gun (Bekas Datuk Bandar Tarsus, Turki):</strong> Menegakkan had bangunan maksimum 3 tingkat di sepanjang garisan sesar gempa bumi walaupun ditentang pemaju hartanah ("Saya lebih rela hilang undi daripada kehilangan nyawa rakyat"). Apabila gempa bumi besar melanda dan meragut hampir 18,000 nyawa di rantau tersebut, bandar Tarsus mencatat <strong>sifar kematian</strong>.',
+                            '<strong>Ketua Eksekutif Norges Bank Investment Management (Dana AS$328 Bilion):</strong> Mengutip dan memakan serdak kek cawan (cupcake) yang jatuh di atas meja agar tidak membazir—melambangkan kesederhanaan, integriti, dan budaya amanah institusi.',
+                            '<strong>Nelson Mandela (Pilihan Raya Afrika Selatan 1994):</strong> Menerima keputusan undi ANC 62.6% (kurang daripada majoriti dua pertiga) bagi membina perlembagaan inklusif pelbagai parti di bawah visi <em>"Satu negara, satu bangsa, satu rakyat"</em>.'
+                        ],
+                        pointsEn: [
+                            '<strong>Saleh Gun (Former Mayor of Tarsus, Turkey):</strong> Enforced strict 3-story building limits along an earthquake fault line despite developer and political opposition ("I would rather lose votes than lose people\'s lives"). When a major regional earthquake killed nearly 18,000 people, Tarsus suffered <strong>zero deaths</strong>.',
+                            '<strong>CEO of Norges Bank Investment Management ($328B Fund):</strong> Gathered and ate spilled cupcake crumbs during tea so nothing would go to waste—embodying modesty, integrity, and institutional stewardship.',
+                            '<strong>Nelson Mandela (1994 South African Election):</strong> Welcomed the 62.6% ANC vote (short of a two-thirds majority) to build an inclusive multi-party constitution under the vision <em>"One country, one nation, one people"</em>.'
+                        ]
+                    }
+                ],
+                coreValuesList: [
+                    '1. Achievement/Success', '2. Accountability', '3. Ambition', '4. Autonomy', '5. Beauty',
+                    '6. Challenge', '7. Communication', '8. Competence', '9. Courtesy', '10. Courage',
+                    '11. Creativity', '12. Decisiveness', '13. Discipline', '14. Diversity', '15. Effectiveness',
+                    '16. Empathy', '17. Equality', '18. Family', '19. Flexibility', '20. Freedom',
+                    '21. Fun', '22. Happiness', '23. Harmony / Integrity', '24. Health', '25. Honesty/Integrity',
+                    '26. Humility', '27. Innovation', '28. Inspiration', '29. Learning', '30. Love/Affection',
+                    '31. Loyalty', '32. Open-Mindedness', '33. Patience', '34. Prosperity/Wealth', '35. Productivity',
+                    '36. Quality', '37. Recognition', '38. Respect', '39. Risk taking', '40. Service',
+                    '41. Sustainability', '42. Teamwork', '43. Trust', '44. Utility', '45. Wisdom'
+                ]
+            },
+            {
+                id: 'note-monroe',
+                tagMs: 'Nota Syarahan Khas • 25 Nov 2026',
+                tagEn: 'Special Lecture Notes • 25 Nov 2026',
+                titleMs: 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World',
+                titleEn: 'Mirages of Reform: The Politics of Elite Protectionism in the Arab World',
+                author: 'Dr Steve L. Monroe (National University of Singapore)',
+                summaryMs: 'Analisis mengapa perlindungan industri berterusan di dunia Arab walaupun tarif rasmi diturunkan dan perjanjian perdagangan bebas (FTA/WTO) dimeterai, melalui kajian perbandingan Jordan dan Tunisia.',
+                summaryEn: 'An analysis of why industrial protectionism persists in the Arab world even after formal tariffs are lowered and free trade agreements (FTAs/WTO) are signed, comparing Jordan and Tunisia.',
+                sections: [
+                    {
+                        headingMs: '1. Jurang Reformasi De Jure vs De Facto & Dua Bentuk Perlindungan',
+                        headingEn: '1. De Jure vs De Facto Reform Gap & Two Forms of Protectionism',
+                        pointsMs: [
+                            '<strong>Reformasi De Jure vs De Facto:</strong> Menurut Indeks Globalisasi KOF (1980–2010), Mesir dan Jordan mencatat liberalisasi besar di atas kertas (pemotongan tarif, penyertaan WTO), namun aliran sebenar barangan masuk-keluar setanding dengan Lubnan, Yaman atau Syria.',
+                            '<strong>Perlindungan Berasaskan Dasar Rasmi:</strong> Perlindungan formal dalam undang-undang seperti tarif import.',
+                            '<strong>Perlindungan Neopatrimonial:</strong> Layanan terpilih daripada pihak berkuasa seperti kelonggaran cukai/penguatkuasaan, akses maklumat dalaman, dan perolehan tanpa persaingan yang menggantikan tarif selepas tekanan liberalisasi asing.'
+                        ],
+                        pointsEn: [
+                            '<strong>De Jure vs De Facto Gap:</strong> Under the KOF Globalisation Index (1980–2010), Egypt and Jordan recorded major liberalisation on paper (tariff cuts, WTO accession), yet actual trade flows matched Lebanon, Yemen, or Syria.',
+                            '<strong>Formal Policy-Based Protection:</strong> Explicit statutory protections such as import tariffs.',
+                            '<strong>Neopatrimonial Protection:</strong> Selective treatment by authorities—such as discretionary tax/regulatory relief, insider access, and non-competitive procurement—replacing formal tariffs under foreign liberalisation pressure.'
+                        ]
+                    },
+                    {
+                        headingMs: '2. Interaksi Nilai Geopolitik & Hubungan Sosial (Kajian Kes Jordan & Tunisia)',
+                        headingEn: '2. Geopolitical Value & Social Ties Interaction (Jordan & Tunisia Case Studies)',
+                        pointsMs: [
+                            '<strong>Mekanisme Utama:</strong> Apabila <em>Nilai Geopolitik</em> (kepentingan kerajaan kepada penaung asing seperti AS/EU) tinggi dan <em>Hubungan dengan Pengusaha</em> kukuh, kerajaan boleh melaksanakan reformasi rasmi secara meluas sambil mengekalkan perlindungan terpilih secara tidak formal.',
+                            '<strong>Jordan di bawah Raja Hussein (1989–1999):</strong> Nilai strategik rendah selepas Perang Teluk dan hubungan renggang antara pentadbiran Tebing Timur dengan sektor swasta berketurunan Palestin menyebabkan reformasi rasmi terbatas (menolak penyertaan WTO; ~85% perisian cetak rompak pada 1990-an).',
+                            '<strong>Jordan di bawah Raja Abdullah II (2000+):</strong> Nilai strategik meningkat mendadak (bantuan AS melonjak daripada AS$10 juta pada 1996 kepada hampir AS$1 bilion). Jordan menyertai WTO (2000) dan FTA AS, manakala teknokrat swasta dilantik ke pentadbiran—menghasilkan pembukaan rasmi yang luas berserta layanan terpilih.',
+                            '<strong>Tunisia (Dua Penaung Asing):</strong> Hubungan rapat keluarga Ben Ali dengan elit perniagaan menghasilkan 3 perjanjian perdagangan dengan EU (penurunan tarif ~10 mata peratusan), berbanding rundingan terhad dengan AS yang menuntut reformasi struktur sebenar.'
+                        ],
+                        pointsEn: [
+                            '<strong>Core Mechanism:</strong> When <em>Geopolitical Value</em> to foreign patrons (US/EU) is high and <em>State-Business Ties</em> are strong, regimes enact sweeping formal reforms while credibly promising informal selective protection.',
+                            '<strong>Jordan under King Hussein (1989–1999):</strong> Low strategic value post-Gulf War and social divides between East Bank public officials and Palestinian-origin private businesses limited formal reform (delayed WTO entry; ~85% software piracy in the 1990s).',
+                            '<strong>Jordan under King Abdullah II (2000+):</strong> Strategic value surged (US aid jumped from ~$10M in 1996 to nearly $1B). Jordan joined the WTO (2000) and signed a US FTA while integrating private technocrats—yielding broad formal openness alongside selective privileges.',
+                            '<strong>Tunisia (Two Foreign Patrons):</strong> Close Ben Ali ties with business elites produced 3 trade agreements with the EU (~10 percentage point tariff drop), contrasting with limited US talks where diplomats demanded deep structural reform.'
+                        ]
+                    },
+                    {
+                        headingMs: '3. Pengajaran & Cadangan Dasar Ekonomi',
+                        headingEn: '3. Policy Lessons & Economic Recommendations',
+                        pointsMs: [
+                            '<strong>Reformasi Tadbir Urus Dahulu:</strong> Layanan neopatrimonial akhirnya mengecilkan asas sokongan politik dan melemahkan daya saing industri tempatan yang tiada hubungan politik.',
+                            '<strong>Strategi Negara Kecil (Merujuk Dani Rodrik):</strong> Pembuatan moden kurang menyerap tenaga kerja berbanding era 1960-an/70-an. Negara kecil perlu membina <em>daya tahan rantaian bekalan</em>, <em>integrasi pasaran serantau</em>, dan <em>sektor perkhidmatan digital</em> yang disokong perlindungan hak milik.'
+                        ],
+                        pointsEn: [
+                            '<strong>Prioritise Governance Reform:</strong> Neopatrimonial privileges ultimately narrow a regime\'s political support base and cripple competitive firms lacking political connections.',
+                            '<strong>Small-State Trade Strategy (Citing Dani Rodrik):</strong> Modern manufacturing absorbs fewer workers than in the 1960s/70s. Small states must focus on <em>supply-chain resilience</em>, <em>regional market integration</em>, and <em>digital services</em> backed by strong property rights.'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'note-religious',
+                tagMs: 'Nota Track B • 3–4 Dis 2026',
+                tagEn: 'Track B Notes • 3–4 Dec 2026',
+                titleMs: 'The Architecture of Religious Leadership: Navigating Shariah, State, and Society',
+                titleEn: 'The Architecture of Religious Leadership: Navigating Shariah, State, and Society',
+                author: 'Modul Kepimpinan Perkhidmatan Agama (Konteks Tadbir Urus Islam Johor)',
+                summaryMs: 'Kerangka operasi pemimpin agama moden yang mengimbangi prinsip Syariah (Dakwah), keperluan undang-undang sivil (Kanun Tanah Negara & Enakmen Pentadbiran Agama Islam Johor), dan kekangan sumber manusia.',
+                summaryEn: 'Operational framework for modern religious leaders balancing Shariah principles (Dakwah), civil legal requirements (National Land Code & Johor Islamic Administration Enactment), and human resource constraints.',
+                sections: [
+                    {
+                        headingMs: '1. Zon Geseran Pentadbiran Agama Moden (The Friction Zone)',
+                        headingEn: '1. The Friction Zone of Modern Religious Administration',
+                        pointsMs: [
+                            '<strong>Tiga Domain Bertindih:</strong> Pemimpin agama beroperasi di titik temu antara <em>Syariah</em> (menerapkan prinsip Dakwah dalam kerja harian), <em>Undang-Undang Sivil</em> (pematuhan perundangan moden), dan <em>Operasi</em> (mengurus sumber manusia terhad).',
+                            '<strong>Kajian Kes Pendaftaran Waqf:</strong> Pewakaf menyempurnakan lafaz wakaf mengikut Syariah, namun tanah kekal berdaftar atas nama pewakaf di bawah Kanun Tanah Negara—menyebabkan tanah tidak dapat dibangunkan sehingga pindah milik sah selesai.',
+                            '<strong>Realiti Kekangan Sumber Manusia:</strong> Contoh ketidakseimbangan bekalan dan permintaan: 28 Masjid Kerajaan berbanding 26 Imam lantikan, menyukarkan jadual tugas dan penggantian cuti.'
+                        ],
+                        pointsEn: [
+                            '<strong>Three Intersecting Domains:</strong> Religious administrators operate at the exact intersection of <em>Shariah</em> (applying Dakwah to daily work), <em>Civil Law</em> (meeting modern statutory requirements), and <em>Operations</em> (managing constrained manpower).',
+                            '<strong>Case Study — Waqf Registration Bottleneck:</strong> A donor completes Shariah requirements, yet land remains under the donor\'s name under the National Land Code, halting intended waqf utilisation until legal transfer finalises.',
+                            '<strong>Human Resource Reality:</strong> Supply-demand constraints (e.g., 28 Government Mosques served by 26 Appointed Imams) create severe duty-rostering and leave-replacement bottlenecks.'
+                        ]
+                    },
+                    {
+                        headingMs: '2. Ekosistem Institusi Autoriti Islam Negeri Johor',
+                        headingEn: '2. Institutional Ecosystem of Religious Authority in Johor',
+                        pointsMs: [
+                            '<strong>Puncak Autoriti:</strong> <em>KDYMM Sultan Johor</em> sebagai Ketua Agama Islam Negeri, dipandu oleh Syariah dan ditakrifkan oleh Enakmen Pentadbiran Agama Islam (Negeri Johor).',
+                            '<strong>Lima Komponen Ekosistem:</strong> <em>Majlis Agama Islam Negeri Johor (MAINJ)</em> menasihati Sultan; <em>Mufti</em> memberi panduan hukum Syariah; <em>Jabatan Agama Islam Negeri Johor (JAINJ)</em> mengurus hal ehwal harian; <em>Jabatan Pendakwaan Syariah</em> mendakwa kes; dan <em>Mahkamah Syariah</em> mendengar serta memutuskan kes.'
+                        ],
+                        pointsEn: [
+                            '<strong>The Apex:</strong> <em>His Majesty The Sultan of Johor</em> at the apex, guided by Shariah and defined by the Administration of the Religion of Islam (State of Johor) Enactment.',
+                            '<strong>Five Institutional Pillars:</strong> <em>Johor Islamic Religious Council (MAINJ)</em> advises the Sultan; <em>Mufti</em> provides Shariah guidance; <em>Johor Islamic Religious Department (JAINJ)</em> manages daily affairs; <em>Syariah Prosecution Department</em> prosecutes cases; and <em>Syariah Court</em> adjudicates.'
+                        ]
+                    },
+                    {
+                        headingMs: '3. Matriks Kepercayaan (6 Konsep Islam) & Enjin Keputusan Bersepadu',
+                        headingEn: '3. The Trust Matrix (6 Islamic Concepts) & Integrated Decision Engine',
+                        pointsMs: [
+                            '<strong>Amanah & Wilayah:</strong> Autoriti sebagai amanah dengan sempadan bidang kuasa yang jelas; rujuk autoriti berkaitan sebelum memberi jawapan rasmi.',
+                            '<strong>Tabayyun & Tahqiq al-Manat:</strong> Semakan fakta serta pengesahan konteks setempat sebelum menguatkuasakan sesuatu hukum atau peraturan.',
+                            '<strong>Shura & Nasihah:</strong> Musyawarah bersama pakar (seperti pakar kesihatan), jemaah, dan memberi ruang kakitangan menyuarakan pandangan sebelum keputusan dimuktamadkan.',
+                            '<strong>Adl & Perlindungan Hak:</strong> Menyantuni jemaah luar talian yang tidak mengakses notis digital serta menjaga maruah dan privasi pesakit.',
+                            '<strong>Maslahah, Muwazanah & I\'tibar al-Ma\'alat:</strong> Menimbang kepentingan awam (ibadah vs keselamatan jemaah) dan kesan jangka panjang.',
+                            '<strong>Hikmah & Gelung Akauntabiliti:</strong> Tindakan berkadar dengan risiko, menjelaskan sebab perubahan panduan, serta berani mengakui dan membaiki kesilapan (<em>Acknowledge, Correct, Repair</em>).'
+                        ],
+                        pointsEn: [
+                            '<strong>Amanah & Wilayah:</strong> Authority as a trust with strict boundaries; verify with proper authorities and honour callbacks.',
+                            '<strong>Tabayyun & Tahqiq al-Manat:</strong> Fact-checking and verifying local contextual conditions before applying a rule.',
+                            '<strong>Shura & Nasihah:</strong> Mandatory consultation with experts (e.g., health specialists), worshippers, and giving staff safe space to voice concerns prior to locking in decisions.',
+                            '<strong>Adl & Protection of Rights:</strong> Proactively reaching offline congregants and strictly protecting the dignity and privacy of the ill.',
+                            '<strong>Maslahah, Muwazanah & I\'tibar al-Ma\'alat:</strong> Weighing public interest (worship vs congregation safety) and secondary consequences.',
+                            '<strong>Hikmah & The Accountability Loop:</strong> Proportionate action, explaining policy shifts transparently, and openly correcting mistakes (<em>Acknowledge, Correct, Repair</em>).'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'note-kejora',
+                tagMs: 'Refleksi Oxford • Disember 2026',
+                tagEn: 'Oxford Reflections • December 2026',
+                titleMs: 'Beyond Compliance: Rediscovering the Soul of Public Service (KEJORA 2.0)',
+                titleEn: 'Beyond Compliance: Rediscovering the Soul of Public Service (KEJORA 2.0)',
+                author: 'Gadaffie Aziz (Oxford Centre for Islamic Studies, Disember 2026)',
+                summaryMs: 'Refleksi falsafah daripada Oxford tentang transformasi KEJORA 2.0: melangkaui kepatuhan prosedur (Compliance) menuju kecemerlangan (Excellence) dan penghayatan roh Ihsan ("Mengihsankan Pembangunan").',
+                summaryEn: 'Philosophical reflections from Oxford on the KEJORA 2.0 journey: moving beyond procedural compliance towards excellence and embodying the soul of Ihsan ("Mengihsankan Pembangunan").',
+                sections: [
+                    {
+                        headingMs: '1. Apabila Kepatuhan (Compliance) Sahaja Tidak Mencukupi',
+                        headingEn: '1. When Compliance Is Not Enough',
+                        pointsMs: [
+                            '<strong>Kepatuhan sebagai Lantai, Bukan Siling:</strong> Penjawat awam boleh mematuhi setiap peraturan dan lulus audit, namun tetap gagal menambah baik kehidupan rakyat secara bermakna. Ketiadaan salah laku tidak semestinya bermakna wujudnya kecemerlangan.',
+                            '<strong>Inspirasi Dakwah dalam Sektor Awam:</strong> Sebagaimana Dakwah menjadi roh yang menyatukan seluruh fungsi institusi agama, perkhidmatan awam memerlukan tujuan moral yang melangkaui deskripsi tugas dan KPI.'
+                        ],
+                        pointsEn: [
+                            '<strong>Compliance as Floor, Not Ceiling:</strong> It is possible to comply with every regulation and avoid audit criticism while failing to meaningfully improve citizens\' lives. The absence of wrongdoing does not constitute the presence of excellence.',
+                            '<strong>Moral Purpose Beyond KPIs:</strong> Just as Dakwah serves as the overarching spirit connecting functions in religious institutions, civil servants need a compelling moral purpose beyond job descriptions and indicators.'
+                        ]
+                    },
+                    {
+                        headingMs: '2. Seni Bina KEJORA 2.0 & 7 Gates of Value',
+                        headingEn: '2. Architecture of KEJORA 2.0 & The 7 Gates of Value',
+                        pointsMs: [
+                            '<strong>4 Ciri Institusi KEJORA 2.0:</strong> 1) <em>Thinking Institution</em> (Institusi Berfikir), 2) <em>Trustee of People, Land and Time</em> (Pemegang Amanah Rakyat, Tanah dan Masa), 3) <em>Ecosystem Builder</em> (Pembina Ekosistem), dan 4) <em>Platform of Collaboration</em> (Platform Kolaborasi).',
+                            '<strong>7 Gates of Value & Theory of Change:</strong> Rangka kerja penilaian keputusan yang menyaring cadangan pembangunan merentasi kerelevanan strategik, kelestarian ekonomi, keupayaan insan, kesediaan pelaksanaan, integriti alam sekitar, dan daya tahan jangka panjang.'
+                        ],
+                        pointsEn: [
+                            '<strong>4 Characteristics of KEJORA 2.0:</strong> 1) <em>Thinking Institution</em>, 2) <em>Trustee of People, Land and Time</em>, 3) <em>Ecosystem Builder</em>, and 4) <em>Platform of Collaboration</em>.',
+                            '<strong>7 Gates of Value & Theory of Change:</strong> Decision-making gates evaluating proposals beyond financial compliance—examining strategic relevance, economic sustainability, human capability, execution readiness, environmental integrity, and resilience.'
+                        ]
+                    },
+                    {
+                        headingMs: '3. Mengihsankan Pembangunan & Doktrin Kerusi Kosong (Empty Chair Doctrine)',
+                        headingEn: '3. Mengihsankan Pembangunan & The Empty Chair Doctrine',
+                        pointsMs: [
+                            '<strong>Empat Teras Nilai Ihsan:</strong> <em>Amanah</em> (menjaga aset awam sebagai tanggungjawab suci), <em>Adl</em> (menilai keadilan hasil keputusan), <em>Rahmah</em> (menyantuni golongan rentan dengan belas kasihan), dan <em>Itqan</em> (menolak sikap sambil lewa demi kualiti terbaik).',
+                            '<strong>Doktrin Kerusi Kosong (Empty Chair Doctrine):</strong> Mewakili suara generasi masa depan yang belum hadir di meja mesyuarat tetapi bakal mewarisi kesan keputusan penggunaan tanah dan sumber hari ini.',
+                            '<strong>Tiga Asas Masa Depan Perkhidmatan Awam:</strong> <em>Kepatuhan (Compliance)</em> sebagai asas, <em>Kecemerlangan (Excellence)</em> sebagai aspirasi, dan <em>Ihsan</em> sebagai jiwa.'
+                        ],
+                        pointsEn: [
+                            '<strong>Four Moral Pillars of Ihsan:</strong> <em>Amanah</em> (protecting public assets as a sacred trust), <em>Adl</em> (ensuring just outcomes), <em>Rahmah</em> (approaching vulnerable communities with compassion), and <em>Itqan</em> (resisting mediocrity in pursuit of excellence).',
+                            '<strong>The Empty Chair Doctrine:</strong> Giving future generations—who are absent from today\'s meetings—a seat at the table when making decisions on land, resources, and institutions.',
+                            '<strong>Three Complementary Foundations:</strong> <em>Compliance</em> as our foundation, <em>Excellence</em> as our aspiration, and <em>Ihsan</em> as our soul.'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function openNoteFromSchedule(noteId) {
+            activeNoteId = noteId;
+            switchTab('notes');
+            renderNotesFilterBar();
+            renderNotes();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectNoteFilter(noteId) {
+            activeNoteId = noteId;
+            renderNotesFilterBar();
+            renderNotes();
+        }
+
+        function renderNotesFilterBar() {
+            const bar = document.getElementById('notesFilterBar');
+            if (!bar) return;
+
+            const allLabel = currentLang === 'ms' ? 'Semua Nota (5 Dokumen)' : 'All Notes (5 Documents)';
+            const shortTitles = {
+                'note-wahid': 'Tan Sri Wahid Omar (Leadership)',
+                'note-basil': 'Dr Basil Mustafa (Ethics & 45 Values)',
+                'note-monroe': 'Dr Steve Monroe (Mirages of Reform)',
+                'note-religious': 'Religious Leadership Architecture',
+                'note-kejora': 'KEJORA 2.0 (Beyond Compliance)'
+            };
+
+            let html = `
+                <button onclick="selectNoteFilter('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
+                    activeNoteId === 'ALL'
+                    ? 'bg-royal-navy text-royal-amber border-royal-navy shadow-sm'
+                    : 'bg-royal-ivory text-slate-600 border-slate-200 hover:border-royal-gold'
+                }">
+                    ${allLabel}
+                </button>
+            `;
+
+            lectureNotesData.forEach(note => {
+                const isSelected = activeNoteId === note.id;
+                html += `
+                    <button onclick="selectNoteFilter('${note.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
+                        isSelected
+                        ? 'bg-royal-navy text-royal-amber border-royal-navy shadow-sm'
+                        : 'bg-royal-ivory text-slate-600 border-slate-200 hover:border-royal-gold'
+                    }">
+                        ${shortTitles[note.id] || note.author}
+                    </button>
+                `;
+            });
+
+            bar.innerHTML = html;
+        }
+
+        function renderNotes() {
+            const container = document.getElementById('notesContentContainer');
+            if (!container) return;
+
+            const q = (document.getElementById('notesSearch')?.value || '').toLowerCase().trim();
+
+            const filtered = lectureNotesData.filter(note => {
+                const matchTab = activeNoteId === 'ALL' || note.id === activeNoteId;
+                if (!matchTab) return false;
+                if (!q) return true;
+
+                const title = (currentLang === 'ms' ? note.titleMs : note.titleEn).toLowerCase();
+                const summary = (currentLang === 'ms' ? note.summaryMs : note.summaryEn).toLowerCase();
+                const author = note.author.toLowerCase();
+                const inSections = note.sections.some(sec => {
+                    const h = (currentLang === 'ms' ? sec.headingMs : sec.headingEn).toLowerCase();
+                    const pts = (currentLang === 'ms' ? sec.pointsMs : sec.pointsEn).join(' ').toLowerCase();
+                    return h.includes(q) || pts.includes(q);
+                });
+                const inValues = note.coreValuesList && note.coreValuesList.some(v => v.toLowerCase().includes(q));
+
+                return title.includes(q) || summary.includes(q) || author.includes(q) || inSections || inValues;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-500 text-sm">${currentLang === 'ms' ? 'Tiada nota ceramah ditemui untuk kata kunci carian anda.' : 'No lecture notes found matching your search keyword.'}</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(note => {
+                const tag = currentLang === 'ms' ? note.tagMs : note.tagEn;
+                const title = currentLang === 'ms' ? note.titleMs : note.titleEn;
+                const summary = currentLang === 'ms' ? note.summaryMs : note.summaryEn;
+
+                const sectionsHtml = note.sections.map(sec => {
+                    const heading = currentLang === 'ms' ? sec.headingMs : sec.headingEn;
+                    const points = currentLang === 'ms' ? sec.pointsMs : sec.pointsEn;
+                    return `
+                        <div class="bg-royal-ivory/70 rounded-xl p-4 sm:p-5 border border-slate-200/70 space-y-2.5">
+                            <h4 class="font-bold text-sm sm:text-base text-royal-navy flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-royal-gold shrink-0"></span>
+                                <span>${heading}</span>
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed pl-4 list-disc marker:text-royal-gold">
+                                ${points.map(pt => `<li>${pt}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }).join('');
+
+                const valuesHtml = note.coreValuesList ? `
+                    <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm text-royal-navy">
+                                ${currentLang === 'ms' ? 'Lampiran: Senarai 45 Nilai Profesional Teras (Dr Basil Mustafa)' : 'Appendix: List of 45 Core Professional Values (Dr Basil Mustafa)'}
+                            </h4>
+                            <span class="text-[11px] font-semibold text-royal-gold bg-white px-2.5 py-0.5 rounded-md border border-slate-200">
+                                ${currentLang === 'ms' ? 'Latihan Refleksi Kendiri' : 'Self-Reflection Exercise'}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+                            ${note.coreValuesList.map(val => `
+                                <div class="px-2.5 py-1.5 bg-white rounded-lg border border-slate-200/80 text-xs font-medium text-slate-700">
+                                    ${val}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                        <div class="bg-gradient-to-r from-royal-navy to-royal-blue p-5 sm:p-6 text-white border-b-2 border-royal-gold">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-royal-amber text-royal-navy">
+                                    ${tag}
+                                </span>
+                                <span class="text-xs text-royal-lightGold font-medium">
+                                    👤 ${note.author}
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
+                                ${title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
+                                ${summary}
+                            </p>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-4">
+                            ${sectionsHtml}
+                            ${valuesHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 11. INISIALISASI APLIKASI
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
             setLanguage(currentLang);
